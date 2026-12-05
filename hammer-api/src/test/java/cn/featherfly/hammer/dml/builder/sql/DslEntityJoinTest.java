@@ -2,7 +2,6 @@
 package cn.featherfly.hammer.dml.builder.sql;
 
 import java.util.List;
-import java.util.function.Function;
 import java.util.function.IntPredicate;
 import java.util.function.Predicate;
 
@@ -19,8 +18,6 @@ import cn.featherfly.hammer.dml.builder.sql.vo.User;
 import cn.featherfly.hammer.dml.builder.sql.vo.User2;
 import cn.featherfly.hammer.dml.builder.sql.vo.UserInfo;
 import cn.featherfly.hammer.dml.builder.sql.vo.UserInfo2;
-import cn.featherfly.hammer.dsl.entity.query.EntityQueryConditionGroup2;
-import cn.featherfly.hammer.dsl.entity.query.EntityQueryConditionGroupLogic2;
 import cn.featherfly.hammer.dsl.execute.Deleter;
 import cn.featherfly.hammer.dsl.query.Query;
 
@@ -657,11 +654,6 @@ public class DslEntityJoinTest {
             .eq((e0, e1) -> e1.accept(User::getUsername, "")) //
             .and() //
             .eq((e0, e1) -> e1.property(User::getUsername).value("")) //
-            .and((Function<EntityQueryConditionGroup2<UserInfo, User, UserInfo>,
-                EntityQueryConditionGroupLogic2<UserInfo, User, UserInfo>>) g -> g
-                    .eq((e0, e1) -> e0.property(UserInfo::getUser).accept(User::getUsername, "")) //
-                    .and().eq((e0, e1) -> e0.property(UserInfo::getUser).property(User::getUsername).value("")) //
-            ) //
             //          ENHANCE 这里必须进行强制类型转换
             //          .and(c -> c.eq((e0, e1) -> e0.property(UserInfo::getUser).accept(User::getUsername, "")) //
             //              .and().eq((e0, e1) -> e0.property(UserInfo::getUser).property(User::getUsername).value(""))

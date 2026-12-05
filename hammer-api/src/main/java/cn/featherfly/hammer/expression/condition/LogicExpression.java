@@ -1,8 +1,6 @@
 
 package cn.featherfly.hammer.expression.condition;
 
-import java.util.function.Function;
-
 import cn.featherfly.common.lang.AssertIllegalArgument;
 import cn.featherfly.common.operator.LogicOperator;
 
@@ -53,25 +51,6 @@ public interface LogicExpression<C extends ConditionExpression, L extends LogicE
     }
 
     /**
-     * 根据传入参数进行逻辑运算，后跟分组条件即需要把逻辑放在一个分组内的条件.
-     *
-     * @param operator the operator
-     * @param group group
-     * @return LogicExpression
-     */
-    default L logic(LogicOperator operator, Function<C, L> group) {
-        AssertIllegalArgument.isNotNull(operator, "operator");
-        switch (operator) {
-            case AND:
-                return and(group);
-            case OR:
-                return or(group);
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    /**
      * 根据传入参数进行逻辑运算.
      *
      * @param <G> the generic type
@@ -112,15 +91,6 @@ public interface LogicExpression<C extends ConditionExpression, L extends LogicE
     L and(LogicExpression<?, ?> logicExpression);
 
     /**
-     * logic and. 逻辑与，后跟分组条件即需要把逻辑放在一个分组内的条件.
-     *
-     * @param group group
-     * @return LogicExpression
-     */
-    L and(Function<C, L> group);
-    // FIXME 考虑是否删除这个快捷方法(相当于 and().group(Function<C, L> group))，因为与and(G conditionExpression)冲突
-
-    /**
      * logic and. 逻辑与.
      *
      * @param <G> the GroupExpression type
@@ -149,14 +119,6 @@ public interface LogicExpression<C extends ConditionExpression, L extends LogicE
      * @return LogicExpression
      */
     L or(LogicExpression<?, ?> logicExpression);
-
-    /**
-     * logic or. 逻辑或，后跟分组条件即需要把逻辑放在一个分组内的条件.
-     *
-     * @param group group
-     * @return LogicExpression
-     */
-    L or(Function<C, L> group);
 
     /**
      * logic or. 逻辑或.

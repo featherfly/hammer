@@ -164,14 +164,6 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
      * {@inheritDoc}
      */
     @Override
-    public L and(Function<C, L> group) {
-        return and().group(group);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public C or() {
         return (C) addCondition(new SqlLogicOperatorExpressionBuilder(LogicOperator.OR));
     }
@@ -183,14 +175,6 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
     public L or(LogicExpression<?, ?> logicExpression) {
         or();
         return (L) addCondition(logicExpression);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public L or(Function<C, L> group) {
-        return or().group(group);
     }
 
     //    /**
@@ -275,8 +259,7 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
     //    }
 
     private <V> L eqOrNeEmbedded(ComparisonOperator comparisonOperator, JdbcPropertyMapping propertyMapping,
-        ColumnElement name, V value, String queryAlias, MatchStrategy matchStrategy,
-        Predicate<?> ignoreStrategy) {
+        ColumnElement name, V value, String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
         List<JdbcPropertyMapping> propertyMappings = propertyMapping.getPropertyMappings();
         L logic = null;
         C condition = (C) this;
@@ -302,9 +285,8 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
     }
 
     private <V> L eqOrNeToOne(int currentIndex, ComparisonOperator comparisonOperator,
-        PropertyMapping<?> joinFromPropertyMapping,
-        ColumnElement name, V value, String queryAlias, MatchStrategy matchStrategy,
-        Predicate<?> ignoreStrategy) {
+        PropertyMapping<?> joinFromPropertyMapping, ColumnElement name, V value, String queryAlias,
+        MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
         JdbcClassMapping<?> joinClassMapping = factory.getClassMapping(joinFromPropertyMapping.getPropertyType());
         Collection<JdbcPropertyMapping> propertyMappings = joinClassMapping.getPropertyMappingLeafNodes();
         L logic = null;
@@ -363,14 +345,13 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
      * {@inheritDoc}
      */
     @Override
-    protected <R> L eqOrNe(ComparisonOperator comparisonOperator, PropertyMapping<?> pm, ColumnElement field,
-        R value, String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
+    protected <R> L eqOrNe(ComparisonOperator comparisonOperator, PropertyMapping<?> pm, ColumnElement field, R value,
+        String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
         return eqOrNe(index, comparisonOperator, pm, field, value, queryAlias, matchStrategy, ignoreStrategy);
     }
 
     private <R> L eqOrNe(int currentIndex, ComparisonOperator comparisonOperator, PropertyMapping<?> pm,
-        ColumnElement field,
-        R value, String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
+        ColumnElement field, R value, String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
         AssertIllegalArgument.isNotNull(ignoreStrategy, "ignoreStrategy");
         if (value == null) {
             return eqOrNe0(comparisonOperator, pm, field, value, queryAlias, matchStrategy, ignoreStrategy);
@@ -402,8 +383,8 @@ public abstract class AbstractMulitiEntitySqlConditionsGroupExpressionBase<E1, C
         return eqOrNe0(comparisonOperator, pm, field, value, queryAlias, matchStrategy, ignoreStrategy);
     }
 
-    private <R> L eqOrNe0(ComparisonOperator comparisonOperator, PropertyMapping<?> pm, ColumnElement field,
-        R value, String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
+    private <R> L eqOrNe0(ComparisonOperator comparisonOperator, PropertyMapping<?> pm, ColumnElement field, R value,
+        String queryAlias, MatchStrategy matchStrategy, Predicate<?> ignoreStrategy) {
         SqlConditionExpressionBuilder.Builder builder = null;
         if (field == null) {
             builder = SqlConditionExpressionBuilder.field(pm.getRepositoryFieldName());

@@ -156,14 +156,6 @@ public abstract class AbstractMulitiRepositorySqlConditionsGroupExpressionBase<C
      * {@inheritDoc}
      */
     @Override
-    public L and(Function<C, L> group) {
-        return and().group(group);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public C or() {
         return (C) addCondition(new SqlLogicOperatorExpressionBuilder(LogicOperator.OR));
     }
@@ -175,14 +167,6 @@ public abstract class AbstractMulitiRepositorySqlConditionsGroupExpressionBase<C
     public L or(LogicExpression<?, ?> logicExpression) {
         or();
         return (L) addCondition(logicExpression);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public L or(Function<C, L> group) {
-        return or().group(group);
     }
 
     // ********************************************************************

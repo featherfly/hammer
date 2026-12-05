@@ -3,7 +3,6 @@ package cn.featherfly.hammer.dml.builder.sql.meta.user;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 
 import cn.featherfly.common.operator.LogicOperator;
 import cn.featherfly.common.repository.RowIterable;
@@ -64,25 +63,7 @@ public class UserTableLogic implements
      * {@inheritDoc}
      */
     @Override
-    public UserTableLogic and(Function<UserTableFilterable, UserTableLogic> group) {
-
-        return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
     public UserTableFilterable or() {
-
-        return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public UserTableLogic or(Function<UserTableFilterable, UserTableLogic> group) {
 
         return null;
     }
@@ -146,15 +127,6 @@ public class UserTableLogic implements
      */
     @Override
     public UserTableLogic logic(LogicOperator operator, LogicExpression<?, ?> logicExpression) {
-
-        return null;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public UserTableLogic logic(LogicOperator operator, Function<UserTableFilterable, UserTableLogic> group) {
 
         return null;
     }

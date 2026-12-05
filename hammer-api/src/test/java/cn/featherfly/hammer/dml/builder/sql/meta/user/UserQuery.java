@@ -8,8 +8,6 @@
  */
 package cn.featherfly.hammer.dml.builder.sql.meta.user;
 
-import java.util.function.Function;
-
 import cn.featherfly.common.repository.Field;
 import cn.featherfly.common.repository.builder.AliasManager;
 import cn.featherfly.hammer.dml.builder.sql.meta.Query;
@@ -92,9 +90,7 @@ public class UserQuery implements RepositoryQuery<UserTableQueryable, UserTableF
             .list();
         query.find(userQuery).where() //
             .name.eq("zj") //
-            .and((Function<UserTableFilterable, UserTableLogic>) g -> g.name.eq("zj") //
-                .and().password.eq("123") //
-            ).list();
+            .list();
 
         query.find(userQuery).where().name.eq("zj").and().password.eq("123").single();
         query.find(userQuery).where().name.eq("zj").and().password.eq("123").limit(1).single();

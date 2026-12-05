@@ -19,7 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.testng.annotations.BeforeClass;
@@ -185,8 +184,6 @@ public class SqlQueryTest extends JdbcTestBase {
             .eq("username", username) //
             .and() //
             .eq("password", password) //
-            .and((Function<RepositoryQueryConditionsGroup,
-                RepositoryQueryConditionsGroupLogic>) g -> g.gt("age", min).and().lt("age", max)) //
             .mapper(User.class).list();
         assertUser2.accept(list);
 
@@ -1607,8 +1604,8 @@ public class SqlQueryTest extends JdbcTestBase {
         final String table = "user";
         final Table tm = metadata.getTable(table);
 
-        //        cn.featherfly.hammer.sqldb.dsl.repository.query.RepositorySqlQueryFetchImpl cannot be cast to class 
-        //        cn.featherfly.data.query.LimitAwareQuery1 (cn.featherfly.hammer.sqldb.dsl.repository.query.RepositorySqlQueryFetchImpl 
+        //        cn.featherfly.hammer.sqldb.dsl.repository.query.RepositorySqlQueryFetchImpl cannot be cast to class
+        //        cn.featherfly.data.query.LimitAwareQuery1 (cn.featherfly.hammer.sqldb.dsl.repository.query.RepositorySqlQueryFetchImpl
         //        and cn.featherfly.data.query.LimitAwareQuery1 are in unnamed module of loader 'app'
         map = query.find(table)//
             .limit(1) //

@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.function.Predicate;
 
 import org.apache.commons.lang3.mutable.Mutable;
@@ -30,8 +29,6 @@ import cn.featherfly.common.structure.page.PaginationResults;
 import cn.featherfly.common.structure.page.SimplePage;
 import cn.featherfly.common.tuple.MutableTuples;
 import cn.featherfly.common.tuple.mutable.MutableTuple1;
-import cn.featherfly.hammer.dsl.entity.query.EntityQueryConditionGroup;
-import cn.featherfly.hammer.dsl.entity.query.EntityQueryConditionGroupLogic;
 import cn.featherfly.hammer.sqldb.dsl.entity.query.EntitySqlQueryExpression;
 import cn.featherfly.hammer.sqldb.dsl.query.SqlQuery;
 import cn.featherfly.hammer.sqldb.jdbc.JdbcTestBase;
@@ -1842,13 +1839,6 @@ public class EntitySqlQueryTest extends JdbcTestBase {
         count = query.find(User.class) //
             .where() //
             .gt(User::getId, 1) //
-            .and( //
-                (Function<EntityQueryConditionGroup<User>,
-                    EntityQueryConditionGroupLogic<User>>) g -> g
-                        .group(g1 -> g1.eq(User::getId, 2).and().eq(User::getAge, 5)) //
-                        .or() //
-                        .group(g2 -> g2.eq(User::getId, 3).and().eq(User::getAge, 15)) //
-            ) //
             .count();
         assertEquals(count, 2);
 
@@ -1869,13 +1859,6 @@ public class EntitySqlQueryTest extends JdbcTestBase {
         count = query.find(User.class) //
             .where() //
             .gt(User::getId, 1) //
-            .and( //
-                (Function<EntityQueryConditionGroup<User>,
-                    EntityQueryConditionGroupLogic<User>>) g -> g.group().eq(User::getId, 2).and().eq(User::getAge, 5)
-                        .endGroup() //
-                        .or() //
-                        .group().eq(User::getId, 3).and().eq(User::getAge, 15).endGroup() //
-            ) //
             .count();
         assertEquals(count, 2);
 
@@ -1883,12 +1866,6 @@ public class EntitySqlQueryTest extends JdbcTestBase {
         count = query.find(User.class) //
             .where() //
             .gt(User::getId, 1) //
-            .and( //
-                (Function<EntityQueryConditionGroup<User>,
-                    EntityQueryConditionGroupLogic<User>>) g -> g
-                        .group(g1 -> g1.eq(User::getId, 2).and().eq(User::getAge, 5).endGroup() //
-                            .or() //
-                            .group(g2 -> g2.eq(User::getId, 3).and().eq(User::getAge, 15))))
             .count();
         assertEquals(count, 2);
     }
