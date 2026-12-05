@@ -11,7 +11,7 @@ import cn.featherfly.common.db.mapping.SqlTypeMappingManager;
 import cn.featherfly.common.db.metadata.DatabaseMetadata;
 import cn.featherfly.common.lang.Lang;
 import cn.featherfly.common.tuple.Tuple2;
-import cn.featherfly.hammer.entity.operator.OperatorType;
+import cn.featherfly.hammer.entity.operation.OperationType;
 import cn.featherfly.hammer.sqldb.jdbc.Jdbc;
 import cn.featherfly.hammer.sqldb.util.ValidatorUtils;
 import cn.featherfly.validation.Validator;
@@ -140,5 +140,5 @@ public abstract class AbstractExecuteOperate<T> extends AbstractOperate<T> imple
      *
      * @return the operator type
      */
-    protected abstract OperatorType getOperatorType();
+    protected abstract OperationType getOperatorType();
 }

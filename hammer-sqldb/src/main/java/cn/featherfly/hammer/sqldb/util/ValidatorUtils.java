@@ -14,7 +14,7 @@ import java.util.Set;
 import cn.featherfly.common.bean.BeanDescriptor;
 import cn.featherfly.common.db.mapping.JdbcPropertyMapping;
 import cn.featherfly.hammer.HammerValidateException;
-import cn.featherfly.hammer.entity.operator.OperatorType;
+import cn.featherfly.hammer.entity.operation.OperationType;
 import cn.featherfly.validation.Validator;
 import cn.featherfly.validation.metadata.ConstraintViolation;
 
@@ -38,7 +38,7 @@ public final class ValidatorUtils {
      * @param propertyMapping the property mapping
      * @param value the value
      */
-    public static <T> void validatePropertyValue(Validator validator, OperatorType operatorType, Class<T> entityType,
+    public static <T> void validatePropertyValue(Validator validator, OperationType operatorType, Class<T> entityType,
         JdbcPropertyMapping propertyMapping, Object value) {
         if (validator == null) {
             return;
@@ -61,7 +61,7 @@ public final class ValidatorUtils {
      * @param value the value
      * @param errorMessage the error message
      */
-    public static <T> void validatePropertyValue(Validator validator, OperatorType operatorType, Class<T> entityType,
+    public static <T> void validatePropertyValue(Validator validator, OperationType operatorType, Class<T> entityType,
         JdbcPropertyMapping propertyMapping, Object value, StringBuilder errorMessage) {
         if (validator == null) {
             return;
@@ -69,10 +69,10 @@ public final class ValidatorUtils {
         validateProperty0(validator, operatorType, entityType, propertyMapping, value, errorMessage);
     }
 
-    private static <T> void validateProperty0(Validator validator, OperatorType operatorType, Class<T> entityType,
+    private static <T> void validateProperty0(Validator validator, OperationType operatorType, Class<T> entityType,
         JdbcPropertyMapping propertyMapping, Object value, StringBuilder errorMessage) {
-        if (propertyMapping.isInsertable() && !propertyMapping.isIgnoreAtInsert() && operatorType == OperatorType.INSERT
-            || propertyMapping.isUpdatable() && operatorType == OperatorType.UPDATE) {
+        if (propertyMapping.isInsertable() && !propertyMapping.isIgnoreAtInsert() && operatorType == OperationType.INSERT
+            || propertyMapping.isUpdatable() && operatorType == OperationType.UPDATE) {
             Set<ConstraintViolation<T>> cons = validator.validateValue(entityType, propertyMapping.getPropertyName(),
                 value);
             for (ConstraintViolation<T> constraintViolation : cons) {
@@ -93,7 +93,7 @@ public final class ValidatorUtils {
      * @param entity the entity
      * @param propertyMappings the property mappings
      */
-    public static <T> void validate(Validator validator, OperatorType operatorType, T entity,
+    public static <T> void validate(Validator validator, OperationType operatorType, T entity,
         JdbcPropertyMapping... propertyMappings) {
         if (validator == null) {
             return;
@@ -117,15 +117,15 @@ public final class ValidatorUtils {
      * @param propertyMapping the property mapping
      * @param errorMessage the error message
      */
-    public static <T> void validate(Validator validator, OperatorType operatorType, T entity,
+    public static <T> void validate(Validator validator, OperationType operatorType, T entity,
         JdbcPropertyMapping propertyMapping, StringBuilder errorMessage) {
         if (validator == null) {
             return;
         }
         // TODO OperatorType.UPSERT 还未支持
         if (propertyMapping.isInsertable() && !propertyMapping.isIgnoreAtInsert()
-            && operatorType == OperatorType.INSERT
-            || propertyMapping.isUpdatable() && operatorType == OperatorType.UPDATE) {
+            && operatorType == OperationType.INSERT
+            || propertyMapping.isUpdatable() && operatorType == OperationType.UPDATE) {
             Set<ConstraintViolation<?>> cons = null;
             if (propertyMapping.getParent() != null) {
                 cons = validateNestedObject(validator, entity, propertyMapping);

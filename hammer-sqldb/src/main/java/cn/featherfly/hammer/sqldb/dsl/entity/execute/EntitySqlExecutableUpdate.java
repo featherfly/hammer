@@ -30,7 +30,7 @@ import cn.featherfly.hammer.dsl.entity.execute.EntityUpdateNestedNumberValueImpl
 import cn.featherfly.hammer.dsl.entity.execute.EntityUpdateNestedValueImpl;
 import cn.featherfly.hammer.dsl.entity.execute.EntityUpdateNumberValueImpl;
 import cn.featherfly.hammer.dsl.entity.execute.EntityUpdateValueImpl;
-import cn.featherfly.hammer.entity.operator.OperatorType;
+import cn.featherfly.hammer.entity.operation.OperationType;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 import cn.featherfly.hammer.expression.entity.condition.EntityConditionsGroupExpression;
 import cn.featherfly.hammer.expression.entity.execute.EntityUpdateExpression;
@@ -416,7 +416,7 @@ public class EntitySqlExecutableUpdate<E> extends AbstractSqlExecutableUpdate<En
 
         // Embedded or ManyToOne Object
         // validate object if it marked
-        ValidatorUtils.validatePropertyValue(updateConfig.getValidatorConfig().getValidator(), OperatorType.UPDATE,
+        ValidatorUtils.validatePropertyValue(updateConfig.getValidatorConfig().getValidator(), OperationType.UPDATE,
             pm.getProperty().getInstanceType(), pm, value);
         for (JdbcPropertyMapping spm : pm.getPropertyMappings()) {
             Object ov = null;
@@ -433,7 +433,7 @@ public class EntitySqlExecutableUpdate<E> extends AbstractSqlExecutableUpdate<En
 
     private <V> EntitySqlExecutableUpdate<E> set1(JdbcPropertyMapping propertyMapping, FieldValueOperator<V> value,
         Predicate<?> ignoreStrategy) {
-        ValidatorUtils.validatePropertyValue(updateConfig.getValidatorConfig().getValidator(), OperatorType.UPDATE,
+        ValidatorUtils.validatePropertyValue(updateConfig.getValidatorConfig().getValidator(), OperationType.UPDATE,
             propertyMapping.getProperty().getInstanceType(), propertyMapping, getValue(value));
         builder.setIgnoreStrategy(ignoreStrategy);
         set0(propertyMapping.getRepositoryFieldName(), value, ignoreStrategy);

@@ -6,18 +6,13 @@
  * @date: 2026-10-15 15:59:15
  * @Copyright: 2026 www.featherfly.cn Inc. All rights reserved.
  */
-package cn.featherfly.hammer.entity.operator;
+package cn.featherfly.hammer.entity.operation;
 
 /**
  * OperatorType.
- * 
+ *
  * @author zhongj
  */
-public enum OperatorType {
-
-    QUERY,
-    INSERT,
-    UPDATE,
-    DELETE,
-    UPSERT;
+public enum OperationType {
+    QUERY, INSERT, UPDATE, DELETE, UPSERT;
 }
