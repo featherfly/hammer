@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.ni;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,17 +12,17 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityNotInExpression6.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
  * @param <E5> the generic type
  * @param <E6> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityNotInExpression6<E, E2, E3, E4, E5, E6, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityNotInExpressionBase6<E, E2, E3, E4, E5, E6, C, L> {
+    L extends LogicExpression<C, L>> extends EntityNotInExpression<E, C, L> {
 
     /**
      * values not in. 不包含指定，sql中的not in.
@@ -32,7 +31,7 @@ public interface EntityNotInExpression6<E, E2, E3, E4, E5, E6, C extends Conditi
      * @return the LogicExpression
      */
     L ni(Consumer<Tuple6<NotInEntityExpression<E>, NotInEntityExpression<E2>, NotInEntityExpression<E3>,
-            NotInEntityExpression<E4>, NotInEntityExpression<E5>, NotInEntityExpression<E6>>> notInEntityExpressions);
+        NotInEntityExpression<E4>, NotInEntityExpression<E5>, NotInEntityExpression<E6>>> notInEntityExpressions);
 
     /**
      * values not in. 不包含指定，sql中的not in.
@@ -41,5 +40,5 @@ public interface EntityNotInExpression6<E, E2, E3, E4, E5, E6, C extends Conditi
      * @return the LogicExpression
      */
     L ni(SiConsumer<NotInEntityExpression<E>, NotInEntityExpression<E2>, NotInEntityExpression<E3>,
-            NotInEntityExpression<E4>, NotInEntityExpression<E5>, NotInEntityExpression<E6>> notInEntityExpressions);
+        NotInEntityExpression<E4>, NotInEntityExpression<E5>, NotInEntityExpression<E6>> notInEntityExpressions);
 }

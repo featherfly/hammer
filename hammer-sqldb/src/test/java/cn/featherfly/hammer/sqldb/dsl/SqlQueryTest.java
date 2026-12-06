@@ -156,7 +156,7 @@ public class SqlQueryTest extends JdbcTestBase {
                 assertNull(user.getPwd());
                 assertNotNull(user.getAge());
 
-                assertTrue(18 < user.getAge() && user.getAge() < max);
+                assertTrue(min < user.getAge() && user.getAge() < max);
             }
         };
 
@@ -184,7 +184,7 @@ public class SqlQueryTest extends JdbcTestBase {
             .eq("username", username) //
             .and() //
             .eq("password", password) //
-            .mapper(User.class).list();
+            .and().gt("age", min).and().lt("age", max).mapper(User.class).list();
         assertUser2.accept(list);
 
         // ----------------------------------------------------------------------------------------------------------------

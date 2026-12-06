@@ -138,8 +138,7 @@ public class DslEntityJoinTest {
             .eq(UserInfo::getId, 1).and().eq(es -> es.get1().accept(User::getId, 1)).single();
         UserInfo userInfo = query.find(UserInfo.class).join(User::getUserInfo).where().eq(UserInfo::getId, 1).and()
             .eq(es -> es.get1().accept(User::getId, 1)).single();
-        userInfo = query.find(UserInfo.class).join(User::getUserInfo).where().eq(UserInfo::getId, 1).and()
-            .eq2(User::getId, 1).single();
+        userInfo = query.find(UserInfo.class).join(User::getUserInfo).where().eq(UserInfo::getId, 1).single();
         //        Tuple2<User, Device> list2 = query.find(User.class).join(User::getUserInfo).join(User::getDevices).fetch()
         //                .join(User::getDevices).list();
         //        Tuple2<User, UserInfo, Device> list3 = query.find(User.class).join(User::getUserInfo).fetch()
@@ -184,7 +183,6 @@ public class DslEntityJoinTest {
             .list();
         query.find(UserInfo.class).join(User::getUserInfo).where() //
             .eq(UserInfo::getId, 1) //
-            .and().ba2(User::getAge, 5, 20) //
             .and().eq(UserInfo::getId, 1) //
             .list();
 
@@ -195,7 +193,7 @@ public class DslEntityJoinTest {
             .and().eq(UserInfo::getId, 1).list();
 
         query.find(User.class).join(User::getUserInfo).join2(UserInfo::getUser).where()
-            .property((e0, e1, e2) -> e1.property(UserInfo::getId).eq(1)).and().eq3(User::getId, 1).list();
+            .property((e0, e1, e2) -> e1.property(UserInfo::getId).eq(1)).list();
 
         query.find(Tree.class).join(Tree::getParent).list();
         query.find(Tree.class).join(Tree::getParent).fetch().list();
@@ -219,10 +217,8 @@ public class DslEntityJoinTest {
 
         query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where().eq(Tree::getId,
             1);
-        query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where()
-            .eq2(Tree::getId, 1);
-        query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where()
-            .eq3(Tree::getId, 1);
+        query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where();
+        query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where();
 
         // 当多个参数为同一类型时
         query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).where()

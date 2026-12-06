@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.nco;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotContainsExpression3<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotContainsExpressionBase3<C, L> {
+    extends RepositoryNotContainsExpression<C, L> {
 
     /**
      * contains value.
@@ -26,7 +25,7 @@ public interface RepositoryNotContainsExpression3<C extends ConditionExpression,
      * @return the LogicExpression
      */
     L nco(Consumer<Tuple3<NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression>> containsRepositoryExpressions);
+        NotContainsRepositoryExpression>> containsRepositoryExpressions);
 
     /**
      * contains value.
@@ -35,5 +34,5 @@ public interface RepositoryNotContainsExpression3<C extends ConditionExpression,
      * @return the LogicExpression
      */
     L nco(ThConsumer<NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression> containsRepositoryExpressions);
+        NotContainsRepositoryExpression> containsRepositoryExpressions);
 }

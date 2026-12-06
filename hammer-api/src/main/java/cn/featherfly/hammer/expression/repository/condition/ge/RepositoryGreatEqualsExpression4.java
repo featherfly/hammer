@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.ge;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryGreatEqualsExpression4<C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends RepositoryGreatEqualsExpressionBase4<C, L> {
+    extends RepositoryGreatEqualsExpression<C, L> {
     /**
      * great equals.
      *
@@ -33,6 +32,6 @@ public interface RepositoryGreatEqualsExpression4<C extends ConditionExpression,
      * @param greatEqualsExpressions the great equals expressions
      * @return the LogicExpression
      */
-    L ge(FoConsumer<GreatEqualsRepositoryExpression, GreatEqualsRepositoryExpression,
-        GreatEqualsRepositoryExpression, GreatEqualsRepositoryExpression> greatEqualsExpressions);
+    L ge(FoConsumer<GreatEqualsRepositoryExpression, GreatEqualsRepositoryExpression, GreatEqualsRepositoryExpression,
+        GreatEqualsRepositoryExpression> greatEqualsExpressions);
 }

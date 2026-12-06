@@ -13,7 +13,7 @@ import cn.featherfly.common.operator.SortOperator;
  * @param <S> the EntitySortExpression type
  */
 public interface EntitySortExpression3<E, E2, E3, S extends EntitySortedExpression3<E, E2, E3, S>>
-    extends EntitySortExpressionBase3<E, E2, E3, S> {
+    extends EntitySortExpression<E, S> {
 
     /**
      * order.

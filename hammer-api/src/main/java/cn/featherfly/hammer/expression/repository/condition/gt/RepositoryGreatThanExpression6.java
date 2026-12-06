@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.gt;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryGreatThanExpression6<C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends RepositoryGreatThanExpressionBase6<C, L> {
+    extends RepositoryGreatThanExpression<C, L> {
 
     /**
      * great than.

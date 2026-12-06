@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.nl;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotLikeExpression3<C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends RepositoryNotLikeExpressionBase3<C, L> {
+    extends RepositoryNotLikeExpression<C, L> {
     /**
      * not like.
      *

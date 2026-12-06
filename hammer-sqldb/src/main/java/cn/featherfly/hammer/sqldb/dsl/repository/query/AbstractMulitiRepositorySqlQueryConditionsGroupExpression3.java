@@ -233,26 +233,6 @@ public abstract class AbstractMulitiRepositorySqlQueryConditionsGroupExpression3
      */
     @SuppressWarnings("unchecked")
     @Override
-    public D asc2(String... names) {
-        getRootSortBuilder().asc(repositoryAlias2, () -> names);
-        return (D) this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @SuppressWarnings("unchecked")
-    @Override
-    public D asc3(String... names) {
-        getRootSortBuilder().asc(repositoryAlias3, () -> names);
-        return (D) this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @SuppressWarnings("unchecked")
-    @Override
     public D asc(ThConsumer<SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression> sortExpressions) {
         sortExpressions.accept(new SetSqlSortFieldExpression(sortBuilder, repositoryAlias, SortOperator.ASC),
             new SetSqlSortFieldExpression(sortBuilder, repositoryAlias2, SortOperator.ASC),
@@ -267,26 +247,6 @@ public abstract class AbstractMulitiRepositorySqlQueryConditionsGroupExpression3
     @Override
     public D desc(String... names) {
         getRootSortBuilder().desc(names);
-        return (D) this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @SuppressWarnings("unchecked")
-    @Override
-    public D desc2(String... names) {
-        getRootSortBuilder().desc(repositoryAlias2, () -> names);
-        return (D) this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @SuppressWarnings("unchecked")
-    @Override
-    public D desc3(String... names) {
-        getRootSortBuilder().desc(repositoryAlias3, () -> names);
         return (D) this;
     }
 

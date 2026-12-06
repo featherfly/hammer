@@ -5,7 +5,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import cn.featherfly.common.tuple.Tuple2;
-
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,13 +12,13 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * entity contains compatible expression2.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityContainsCompatibleExpression2<E, E2, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityContainsCompatibleExpressionBase2<E, E2, C, L> {
+    L extends LogicExpression<C, L>> extends EntityContainsCompatibleExpression<E, C, L> {
 
     /**
      * contains value. 包含value.
@@ -28,7 +27,7 @@ public interface EntityContainsCompatibleExpression2<E, E2, C extends ConditionE
      * @return the LogicExpression
      */
     L co(Consumer<Tuple2<ContainsEntityCompatibleExpression<E>,
-            ContainsEntityCompatibleExpression<E2>>> containsEntityExpressions);
+        ContainsEntityCompatibleExpression<E2>>> containsEntityExpressions);
 
     /**
      * contains value. 包含value.
@@ -37,5 +36,5 @@ public interface EntityContainsCompatibleExpression2<E, E2, C extends ConditionE
      * @return the LogicExpression
      */
     L co(BiConsumer<ContainsEntityCompatibleExpression<E>,
-            ContainsEntityCompatibleExpression<E2>> containsEntityExpressions);
+        ContainsEntityCompatibleExpression<E2>> containsEntityExpressions);
 }

@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.le;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,17 +12,17 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityLessEqualsExpression6.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
  * @param <E5> the generic type
  * @param <E6> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityLessEqualsExpression6<E, E2, E3, E4, E5, E6, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityLessEqualsExpressionBase6<E, E2, E3, E4, E5, E6, C, L> {
+    L extends LogicExpression<C, L>> extends EntityLessEqualsExpression<E, C, L> {
 
     /**
      * less and equals. 小于等于.
@@ -32,8 +31,8 @@ public interface EntityLessEqualsExpression6<E, E2, E3, E4, E5, E6, C extends Co
      * @return the LogicExpression
      */
     L le(Consumer<Tuple6<LessEqualsEntityExpression<E>, LessEqualsEntityExpression<E2>, LessEqualsEntityExpression<E3>,
-            LessEqualsEntityExpression<E4>, LessEqualsEntityExpression<E5>,
-            LessEqualsEntityExpression<E6>>> lessEqualsEntityExpressions);
+        LessEqualsEntityExpression<E4>, LessEqualsEntityExpression<E5>,
+        LessEqualsEntityExpression<E6>>> lessEqualsEntityExpressions);
 
     /**
      * less and equals. 小于等于.
@@ -42,6 +41,6 @@ public interface EntityLessEqualsExpression6<E, E2, E3, E4, E5, E6, C extends Co
      * @return the LogicExpression
      */
     L le(SiConsumer<LessEqualsEntityExpression<E>, LessEqualsEntityExpression<E2>, LessEqualsEntityExpression<E3>,
-            LessEqualsEntityExpression<E4>, LessEqualsEntityExpression<E5>,
-            LessEqualsEntityExpression<E6>> lessEqualsEntityExpressions);
+        LessEqualsEntityExpression<E4>, LessEqualsEntityExpression<E5>,
+        LessEqualsEntityExpression<E6>> lessEqualsEntityExpressions);
 }

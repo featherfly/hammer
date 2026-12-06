@@ -5,7 +5,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import cn.featherfly.common.tuple.Tuple2;
-
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotEndWithExpression2<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotEndWithExpressionBase2<C, L> {
+    extends RepositoryNotEndWithExpression<C, L> {
 
     /**
      * not end with.

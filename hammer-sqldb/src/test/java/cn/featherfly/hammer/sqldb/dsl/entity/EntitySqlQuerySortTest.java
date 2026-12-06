@@ -190,125 +190,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort2() {
-        List<User2> users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .asc2(UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .order2(SortOperator.ASC, UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort().desc2(UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort().order2(SortOperator.DESC, UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .asc2(UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order2(SortOperator.ASC, UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .desc2(UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order2(SortOperator.DESC, UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        assertTree2Asc(query.find(Tree2.class) //
-            .join(Tree2.class).on(Tree2::getParentId, Tree2::getId) //
-            .where().inn(Tree2::getParentId) //
-            .sort().asc(Tree2::getParentId) //
-            .list());
-        assertTree2Asc(query.find(Tree2.class) //
-            .join(Tree2.class).on(Tree2::getParentId, Tree2::getId) //
-            .where().inn(Tree2::getParentId) //
-            .sort().asc2(Tree2::getParentId) //
-            .list());
-
-        assertTree2Desc(query.find(Tree2.class) //
-            .join(Tree2.class).on(Tree2::getParentId, Tree2::getId) //
-            .where().inn(Tree2::getParentId) //
-            .sort().desc(Tree2::getParentId) //
-            .list());
-        assertTree2Desc(query.find(Tree2.class) //
-            .join(Tree2.class).on(Tree2::getParentId, Tree2::getId) //
-            .where().inn(Tree2::getParentId) //
-            .sort().desc2(Tree2::getParentId) //
-            .list());
-
-        assertTreeAsc(query.find(Tree.class) //
-            .join(Tree::getParent) //
-            .where().inn(Tree::getParent) //
-            .sort().asc(Tree::getParent) //
-            .list());
-        assertTreeAsc(query.find(Tree.class) //
-            .join(Tree::getParent) //
-            .where().inn(Tree::getParent) //
-            .sort().asc2(Tree::getParent) //
-            .list());
-
-        assertTreeDesc(query.find(Tree.class) //
-            .join(Tree::getParent) //
-            .where().inn(Tree::getParent) //
-            .sort().desc(Tree::getParent) //
-            .list());
-        assertTreeDesc(query.find(Tree.class) //
-            .join(Tree::getParent) //
-            .where().inn(Tree::getParent) //
-            .sort().desc2(Tree::getParent) //
-            .list());
-    }
-
-    @Test
-    void sort2_2() {
+    void sort2_1() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .sort()//
@@ -344,7 +226,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .asc((e1, e2) -> e2.property(UserInfo2::getId))//
@@ -354,7 +237,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.ASC, (e1, e2) -> e2.property(UserInfo2::getId))//
@@ -364,7 +248,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .desc((e1, e2) -> e2.property(UserInfo2::getId))//
@@ -374,7 +259,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.DESC, (e1, e2) -> e2.property(UserInfo2::getId))//
@@ -427,7 +313,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort2_3() {
+    void sort2_2() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .sort((e1, e2) -> e2.asc(UserInfo2::getId))//
@@ -461,7 +347,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2) -> e2.asc(UserInfo2::getId))//
             .list();
@@ -470,7 +357,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2) -> e2.order(SortOperator.ASC, UserInfo2::getId))//
             .list();
@@ -479,7 +367,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2) -> e2.desc(UserInfo2::getId))//
             .list();
@@ -488,7 +377,8 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
         users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2) -> e2.accept(UserInfo2::getId, 0)).or().lt((e1, e2) -> e2.accept(UserInfo2::getId, 20))
+            .endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2) -> e2.order(SortOperator.DESC, UserInfo2::getId))//
             .list();
@@ -540,106 +430,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort3() {
-        List<User2> users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .asc3(UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .order3(SortOperator.ASC, UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        List<Tuple3<User2, UserInfo2, UserInfo2>> list = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .sort().desc3(UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(list.size() == 2);
-        assertTrue(list.get(0).get2().getId() > list.get(1).get2().getId());
-
-        list = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .sort().order3(SortOperator.DESC, UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(list.size() == 2);
-        assertTrue(list.get(0).get2().getId() > list.get(1).get2().getId());
-
-        list = query.find(User2.class) //
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20) //
-            .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .asc3(UserInfo2::getId)//
-            .list();
-        assertTrue(list.get(0).get2().getId() < list.get(1).get2().getId());
-
-        list = query.find(User2.class) //
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20) //
-            .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order3(SortOperator.ASC, UserInfo2::getId)//
-            .list();
-        assertTrue(list.get(0).get2().getId() < list.get(1).get2().getId());
-
-        list = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20)//
-            .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .desc3(UserInfo2::getId)//
-            .list();
-        assertTrue(list.get(0).get2().getId() > list.get(1).get2().getId());
-
-        list = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .join(UserInfo2.class).on(UserInfo2::getUserId).fetch()//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20)//
-            .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order3(SortOperator.DESC, UserInfo2::getId)//
-            .list();
-        assertTrue(list.get(0).get2().getId() > list.get(1).get2().getId());
-    }
-
-    @Test
-    void sort3_2() {
+    void sort3_1() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
@@ -682,9 +473,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .asc((e1, e2, e3) -> e3.property(UserInfo2::getId))//
@@ -697,9 +490,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.ASC, (e1, e2, e3) -> e3.property(UserInfo2::getId))//
@@ -712,9 +507,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .desc((e1, e2, e3) -> e3.property(UserInfo2::getId))//
@@ -727,9 +524,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.DESC, (e1, e2, e3) -> e3.property(UserInfo2::getId))//
@@ -738,7 +537,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort3_3() {
+    void sort3_2() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
@@ -779,9 +578,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .asc((e1, e2, e3) -> e3.property(UserInfo2::getId))//
@@ -794,9 +595,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3) -> e3.asc(UserInfo2::getId)) //
             .list();
@@ -808,9 +611,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3) -> e3.order(SortOperator.ASC, UserInfo2::getId)) //
             .list();
@@ -822,9 +627,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3) -> e3.desc(UserInfo2::getId)) //
             .list();
@@ -836,9 +643,11 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3) -> e3.order(SortOperator.DESC, UserInfo2::getId)) //
             .list();
@@ -846,122 +655,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort4() {
-        List<User2> users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .asc4(UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort()//
-            .order4(SortOperator.ASC, UserInfo2::getId)//
-            .limit(2) //
-            .list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort().desc4(UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .sort().order4(SortOperator.DESC, UserInfo2::getId)//
-            .limit(2).list();
-        assertTrue(users.size() == 2);
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class) //
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20) //
-            .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .asc4(UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class) //
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20) //
-            .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order4(SortOperator.ASC, UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() < users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20)//
-            .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .desc4(UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-
-        users = query.find(User2.class)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20)//
-            .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
-            .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
-            .sort() //
-            .order4(SortOperator.DESC, UserInfo2::getId)//
-            .list();
-        assertTrue(users.get(0).getId() > users.get(1).getId());
-    }
-
-    @Test
-    void sort4_2() {
+    void sort4_1() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
@@ -1009,11 +703,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .asc((e1, e2, e3, e4) -> e4.property(UserInfo2::getId))//
@@ -1027,11 +724,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.ASC, (e1, e2, e3, e4) -> e4.property(UserInfo2::getId))//
@@ -1045,11 +745,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .desc((e1, e2, e3, e4) -> e4.property(UserInfo2::getId))//
@@ -1063,11 +766,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort() //
             .order(SortOperator.DESC, (e1, e2, e3, e4) -> e4.property(UserInfo2::getId))//
@@ -1076,7 +782,7 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
     }
 
     @Test
-    void sort4_3() {
+    void sort4_2() {
         List<User2> users = query.find(User2.class)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
             .join(UserInfo2.class).on(UserInfo2::getUserId)//
@@ -1123,11 +829,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3, e4) -> e4.asc(UserInfo2::getId)) //
             .list();
@@ -1140,11 +849,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20) //
             .and() //
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and() //
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3, e4) -> e4.order(SortOperator.ASC, UserInfo2::getId)) //
             .list();
@@ -1157,11 +869,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3, e4) -> e4.desc(UserInfo2::getId)) //
             .list();
@@ -1174,11 +889,14 @@ public class EntitySqlQuerySortTest extends JdbcTestBase {
             .where()//
             .gt(User2::getId, 0).and().lt(User2::getId, 20)//
             .and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e2.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt3(UserInfo2::getId, 0).or().lt3(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e3.accept(UserInfo2::getId, 20)).endGroup()//
             .and()//
-            .group().gt4(UserInfo2::getId, 0).or().lt4(UserInfo2::getId, 20).endGroup()//
+            .group().gt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 0)).or()
+            .lt((e1, e2, e3, e4) -> e4.accept(UserInfo2::getId, 20)).endGroup()//
             .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
             .sort((e1, e2, e3, e4) -> e4.order(SortOperator.DESC, UserInfo2::getId)) //
             .list();

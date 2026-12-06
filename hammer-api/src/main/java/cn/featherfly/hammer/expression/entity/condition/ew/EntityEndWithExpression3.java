@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.ew;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -20,7 +19,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface EntityEndWithExpression3<E, E2, E3, C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends EntityEndWithExpressionBase3<E, E2, E3, C, L> {
+    extends EntityEndWithExpression<E, C, L> {
 
     /**
      * end with value. 以value结尾.

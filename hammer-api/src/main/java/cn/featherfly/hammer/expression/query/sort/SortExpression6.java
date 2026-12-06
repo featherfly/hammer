@@ -9,7 +9,7 @@ import cn.featherfly.common.operator.SortOperator;
  * @author zhongj
  * @param <S> the generic type
  */
-public interface SortExpression6<S extends SortedExpression6<S>> extends SortExpressionBase6<S> {
+public interface SortExpression6<S extends SortedExpression6<S>> extends SortExpression<S> {
 
     /**
      * order.
@@ -35,8 +35,8 @@ public interface SortExpression6<S extends SortedExpression6<S>> extends SortExp
      * @param sortExpressions the sort expressions
      * @return the LogicExpression
      */
-    S asc(SiConsumer<SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression,
-        SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression> sortExpressions);
+    S asc(SiConsumer<SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression,
+        SetSortFieldExpression, SetSortFieldExpression> sortExpressions);
 
     /**
      * desc.
@@ -44,7 +44,7 @@ public interface SortExpression6<S extends SortedExpression6<S>> extends SortExp
      * @param sortExpressions the sort expressions
      * @return the LogicExpression
      */
-    S desc(SiConsumer<SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression,
-        SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression> sortExpressions);
+    S desc(SiConsumer<SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression, SetSortFieldExpression,
+        SetSortFieldExpression, SetSortFieldExpression> sortExpressions);
 
 }

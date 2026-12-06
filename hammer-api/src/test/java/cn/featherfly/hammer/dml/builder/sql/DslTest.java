@@ -363,14 +363,11 @@ public class DslTest {
         //        query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId).sort().asc(es -> es.get1(), UserInfo2::getAge);
         query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId).sort()
             .asc((e1, e2) -> e2.property(UserInfo2::getAge));
-        query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId).sort().asc2(UserInfo2::getAge);
 
         //        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
         //        .asc(Student2::getId).asc(qs -> qs.get1(), User::getAge);
         query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
             .asc(Student2::getId).asc((e1, e2, e3) -> e3.property(UserInfo::getAge));
-        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
-            .asc(Student2::getId).asc2(User::getAge);
 
         //                query.find(User.class).join(Student2::getUserId).fetch().join2(User::getUserInfo).fetch().list();
 
@@ -382,17 +379,11 @@ public class DslTest {
         //                .sort().asc(Student2::getId).asc(qs -> qs.get2(), UserInfo::getAge);
         query.find(Student2.class).join(User.class).on(Student2::getUserId).fetch().join2(User::getUserInfo).fetch()
             .sort().asc(Student2::getId).asc((e1, e2, e3) -> e3.property(UserInfo::getAge));
-        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
-            .asc(Student2::getId).asc3(UserInfo::getAge);
-        query.find(Student2.class).join(User.class).on(Student2::getUserId).fetch().join2(User::getUserInfo).fetch()
-            .sort().asc(Student2::getId).asc3(UserInfo::getAge);
 
         //        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
         //                .asc(qs -> qs.get2(), UserInfo::getAge).asc(Student2::getId);
         query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
             .asc((e1, e2, e3) -> e3.property(UserInfo::getAge)).asc(Student2::getId);
-        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
-            .asc3(UserInfo::getAge).asc(Student2::getId);
 
         //        query.find(Student2.class).join(User.class).on(Student2::getUserId).join2(User::getUserInfo).sort()
         //                .asc(qs -> qs.get2(), UserInfo::getAge, UserInfo::getName).asc(Student2::getId);
@@ -408,8 +399,7 @@ public class DslTest {
         query.find(Student2.class).join(User.class).on(Student2::getUserId).sort()
             .asc((e1, e2) -> e2.property(User::getId))
             .asc((e0, e1) -> e0.property(Student2::getId).property(Student2::getName, Student2::getTeacherId))
-            .desc((e0, e1) -> e0.property(Student2::getId).property(Student2::getName, Student2::getTeacherId))
-            .asc2(User::getUsername);
+            .desc((e0, e1) -> e0.property(Student2::getId).property(Student2::getName, Student2::getTeacherId));
 
         // IMPLSOON 后续来加入join多次后的sort方法优化方案
         // query.find(Student2.class).join(User.class).on(Student2::getUserId).sort((s, e0, e1) ->
@@ -426,7 +416,7 @@ public class DslTest {
         // ));
 
         query.find(Tree.class).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent).join(Tree::getParent)
-            .sort().asc((e0, e1, e2, e3, e4) -> e0.property(Tree::getId)).asc5(Tree::getName);
+            .sort().asc((e0, e1, e2, e3, e4) -> e0.property(Tree::getId));
 
         query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId).fetch() //
             .where() //

@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.compatible.condition.co;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,17 +12,17 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * entity contains compatible expression6.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
  * @param <E5> the generic type
  * @param <E6> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityContainsCompatibleExpression6<E, E2, E3, E4, E5, E6, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityContainsCompatibleExpressionBase6<E, E2, E3, E4, E5, E6, C, L> {
+    L extends LogicExpression<C, L>> extends EntityContainsCompatibleExpression<E, C, L> {
 
     /**
      * contains value. 包含value.
@@ -32,8 +31,8 @@ public interface EntityContainsCompatibleExpression6<E, E2, E3, E4, E5, E6, C ex
      * @return the LogicExpression
      */
     L co(Consumer<Tuple6<ContainsEntityCompatibleExpression<E>, ContainsEntityCompatibleExpression<E2>,
-            ContainsEntityCompatibleExpression<E3>, ContainsEntityCompatibleExpression<E4>,
-            ContainsEntityCompatibleExpression<E5>, ContainsEntityCompatibleExpression<E6>>> containsEntityExpressions);
+        ContainsEntityCompatibleExpression<E3>, ContainsEntityCompatibleExpression<E4>,
+        ContainsEntityCompatibleExpression<E5>, ContainsEntityCompatibleExpression<E6>>> containsEntityExpressions);
 
     /**
      * contains value. 包含value.
@@ -42,6 +41,6 @@ public interface EntityContainsCompatibleExpression6<E, E2, E3, E4, E5, E6, C ex
      * @return the LogicExpression
      */
     L co(SiConsumer<ContainsEntityCompatibleExpression<E>, ContainsEntityCompatibleExpression<E2>,
-            ContainsEntityCompatibleExpression<E3>, ContainsEntityCompatibleExpression<E4>,
-            ContainsEntityCompatibleExpression<E5>, ContainsEntityCompatibleExpression<E6>> containsEntityExpressions);
+        ContainsEntityCompatibleExpression<E3>, ContainsEntityCompatibleExpression<E4>,
+        ContainsEntityCompatibleExpression<E5>, ContainsEntityCompatibleExpression<E6>> containsEntityExpressions);
 }

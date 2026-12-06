@@ -10,8 +10,6 @@ import java.util.Map;
 
 import org.testng.annotations.Test;
 
-import cn.featherfly.hammer.sqldb.jdbc.vo.r.UserInfo;
-
 /**
  * entity sql query join 5 times test.
  *
@@ -21,20 +19,7 @@ public class RepositorySqlQueryJoin5EqTest extends AbstractRepositorySqlQueryTes
 
     @Test
     void joinOnce() {
-        List<Map<String, Serializable>> list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where().eq2("name", name1) //
-            .list();
-        assertEquals(list.size(), 1);
-
-        //        list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
-        //                .eq(1, "name", name1).list();
-        list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where() //
-            .eq2(UserInfo::getName, name1) //
-            .list();
-        assertEquals(list.size(), 1);
+        List<Map<String, Serializable>> list = null;
 
         list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
             .eq((r1, r2) -> r2.accept("name", name1)).list();
@@ -68,20 +53,7 @@ public class RepositorySqlQueryJoin5EqTest extends AbstractRepositorySqlQueryTes
 
     @Test
     void joinTwice() {
-        List<Map<String, Serializable>> list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where().eq2("name", name1) //
-            .list();
-        assertEquals(list.size(), 1);
-
-        //        list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
-        //                .eq(1, "name", name1).list();
-        list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where() //
-            .eq2(UserInfo::getName, name1) //
-            .list();
-        assertEquals(list.size(), 1);
+        List<Map<String, Serializable>> list = null;
 
         list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
             .eq((r1, r2) -> r2.accept("name", name1)).list();

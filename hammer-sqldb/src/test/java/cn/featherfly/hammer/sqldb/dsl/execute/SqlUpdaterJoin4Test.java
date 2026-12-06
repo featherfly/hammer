@@ -53,51 +53,7 @@ public class SqlUpdaterJoin4Test extends AbstractUpdaterTest {
         String tradeNo = "tradeNo_" + System.currentTimeMillis();
         order.setTradeNo(tradeNo);
 
-        int result = updater.update(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
-                .eq(j.property(User::getId))) //
-            .set(order::getTradeNo) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getTradeNo(), tradeNo);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        tradeNo = "tradeNo_" + System.currentTimeMillis();
-
-        result = updater.update(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
-                .eq(j.property(User::getId))) //
-            .set(Order2::getTradeNo, tradeNo) //
-            .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
-            .and().eq3(User::getUsername, updateUser.getUsername()) //
-            .and().eq4(User::getUsername, user1.getUsername()) //
-            .and().eq5(User::getUsername, user2.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getTradeNo(), tradeNo);
+        int result = -1;
 
         // ----------------------------------------------------------------------------------------------------------------
 
@@ -144,6 +100,54 @@ public class SqlUpdaterJoin4Test extends AbstractUpdaterTest {
             .and().eq((e1, e2, e3, e4, e5) -> e4.accept(User::getUsername, user1.getUsername())) //
             .and().eq((e1, e2, e3, e4, e5) -> e5.accept(User::getUsername, user2.getUsername())) //
             .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertEquals(load.getTradeNo(), tradeNo);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        tradeNo = "tradeNo_" + System.currentTimeMillis();
+
+        result = updater.update(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
+                .eq(j.property(User::getId))) //
+            .set(Order2::getTradeNo, tradeNo) //
+            .where((e1, e2, e3, e4, e5) -> e2.eq(User::getUsername, createUser.getUsername()) //
+                .and(e3.eq(User::getUsername, updateUser.getUsername())) //
+                .and(e4.eq(User::getUsername, user1.getUsername())) //
+                .and(e5.eq(User::getUsername, user2.getUsername())) //
+            ).execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertEquals(load.getTradeNo(), tradeNo);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        tradeNo = "tradeNo_" + System.currentTimeMillis();
+
+        result = updater.update(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
+                .eq(j.property(User::getId))) //
+            .set(Order2::getTradeNo, tradeNo) //
+            .where((e1, e2, e3, e4, e5) -> e2.property(User::getUsername).eq(createUser.getUsername()) //
+                .and(e3.property(User::getUsername).eq(updateUser.getUsername())) //
+                .and(e4.property(User::getUsername).eq(user1.getUsername())) //
+                .and(e5.property(User::getUsername).eq(user2.getUsername())) //
+            ).execute();
         assertEquals(result, 1);
 
         load = hammer.get(order);

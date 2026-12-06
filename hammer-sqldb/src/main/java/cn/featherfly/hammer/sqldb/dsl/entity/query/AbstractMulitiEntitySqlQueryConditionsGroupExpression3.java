@@ -196,30 +196,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression3<E1,
     }
 
     /**
-     * Asc 2.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 3
-     */
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> asc2(String... names) {
-        getRootSortBuilder().asc(tableAlias2, () -> names);
-
-        return this;
-    }
-
-    /**
-     * Asc 3.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 3
-     */
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> asc3(String... names) {
-        getRootSortBuilder().asc(tableAlias3, () -> names);
-
-        return this;
-    }
-
-    /**
      * Desc.
      *
      * @param names the names
@@ -227,30 +203,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression3<E1,
      */
     public EntityQuerySortedExpression3<E1, E2, E3, RS> desc(String... names) {
         getRootSortBuilder().desc(tableAlias, () -> names);
-        return this;
-    }
-
-    /**
-     * Desc 2.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 3
-     */
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> desc2(String... names) {
-        getRootSortBuilder().desc(tableAlias2, () -> names);
-
-        return this;
-    }
-
-    /**
-     * Desc 3.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 3
-     */
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> desc3(String... names) {
-        getRootSortBuilder().desc(tableAlias3, () -> names);
-
         return this;
     }
 
@@ -324,82 +276,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression3<E1,
                 classMapping3));
 
         return this;
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression3<E1, E2, E3, RS> asc3(SerializableFunction<E3, R> name) {
-        return asc3(getFieldName(name, classMapping3));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> asc3(
-        @SuppressWarnings("unchecked") SerializableFunction<E3, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return asc3(nameArray);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression3<E1, E2, E3, RS> desc3(SerializableFunction<E3, R> name) {
-        return desc3(getFieldName(name, classMapping3));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> desc3(
-        @SuppressWarnings("unchecked") SerializableFunction<E3, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return desc3(nameArray);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression3<E1, E2, E3, RS> asc2(SerializableFunction<E2, R> name) {
-        return asc2(getFieldName(name, classMapping2));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> asc2(
-        @SuppressWarnings("unchecked") SerializableFunction<E2, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return asc2(nameArray);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression3<E1, E2, E3, RS> desc2(SerializableFunction<E2, R> name) {
-        return desc2(getFieldName(name, classMapping2));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression3<E1, E2, E3, RS> desc2(
-        @SuppressWarnings("unchecked") SerializableFunction<E2, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return desc2(nameArray);
     }
 
     // ****************************************************************************************************************

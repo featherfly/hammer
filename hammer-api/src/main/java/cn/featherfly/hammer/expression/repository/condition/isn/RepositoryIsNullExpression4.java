@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.isn;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryIsNullExpression4<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryIsNullExpressionBase4<C, L> {
+    extends RepositoryIsNullExpression<C, L> {
     /**
      * is null.
      *
@@ -25,7 +24,7 @@ public interface RepositoryIsNullExpression4<C extends ConditionExpression, L ex
      * @return the LogicExpression
      */
     L isn(Consumer<Tuple4<IsNullRepositoryExpression, IsNullRepositoryExpression, IsNullRepositoryExpression,
-            IsNullRepositoryExpression>> isNullRepositoryExpressions);
+        IsNullRepositoryExpression>> isNullRepositoryExpressions);
 
     /**
      * is null.
@@ -34,5 +33,5 @@ public interface RepositoryIsNullExpression4<C extends ConditionExpression, L ex
      * @return the LogicExpression
      */
     L isn(FoConsumer<IsNullRepositoryExpression, IsNullRepositoryExpression, IsNullRepositoryExpression,
-            IsNullRepositoryExpression> isNullRepositoryExpressions);
+        IsNullRepositoryExpression> isNullRepositoryExpressions);
 }

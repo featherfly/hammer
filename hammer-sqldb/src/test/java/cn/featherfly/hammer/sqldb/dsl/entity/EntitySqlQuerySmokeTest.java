@@ -67,7 +67,7 @@ public class EntitySqlQuerySmokeTest extends JdbcTestBase {
         List<User> users = query.find(User.class)//
             .join(UserInfo::getUser)//
             .where((e1, e2) -> e2.property(UserInfo::getUser).property(User::getId).eq(e1.property(User::getId))).sort()//
-            .asc2(UserInfo::getId)//
+            .asc((e1, e2) -> e2.property(UserInfo::getId))//
             .limit(2) //
             .list();
         assertTrue(users.size() == 2);
@@ -76,18 +76,20 @@ public class EntitySqlQuerySmokeTest extends JdbcTestBase {
         query.find(User.class)//
             .join(UserInfo::getUser)//
             .where((e1, e2) -> e2.property(UserInfo::getUser).property(User::getId).eq(e1.property(User::getId))).sort()//
-            .order2(SortOperator.ASC, UserInfo::getId)//
+            .order(SortOperator.ASC, (e1, e2) -> e2.property(UserInfo::getId))//
             .limit(2) //
             .list();
         assertTrue(users.size() == 2);
         assertTrue(users.get(0).getId() < users.get(1).getId());
 
-        users = query.find(User.class).join(UserInfo::getUser).sort().desc2(UserInfo::getId).limit(2).list();
+        users = query.find(User.class).join(UserInfo::getUser).sort() //
+            .desc((e1, e2) -> e2.property(UserInfo::getId)) //
+            .limit(2).list();
         assertTrue(users.size() == 2);
         assertTrue(users.get(0).getId() > users.get(1).getId());
 
-        users = query.find(User.class).join(UserInfo::getUser).sort().order2(SortOperator.DESC, UserInfo::getId)
-            .limit(2).list();
+        users = query.find(User.class).join(UserInfo::getUser).sort() //
+            .order(SortOperator.DESC, (e1, e2) -> e2.property(UserInfo::getId)).limit(2).list();
         assertTrue(users.size() == 2);
         assertTrue(users.get(0).getId() > users.get(1).getId());
     }
@@ -104,10 +106,10 @@ public class EntitySqlQuerySmokeTest extends JdbcTestBase {
     @Test
     void testJoinConditions() {
         List<User2> users = query.find(User2.class).join(UserInfo2.class).on(UserInfo2::getUserId)//
-            .where()//
-            .gt(User2::getId, 0).and().lt(User2::getId, 20).and()//
-            .group().gt2(UserInfo2::getId, 0).or().lt2(UserInfo2::getId, 20).endGroup()//
-            .and().ge(User2::getAge, 0).and().le(User2::getAge, 50)//
+            .where((e1, e2) -> e1.gt(User2::getId, 0).and().lt(User2::getId, 20) //
+                .and(e2.group().gt(UserInfo2::getId, 0).or().lt(UserInfo2::getId, 20)).and().ge(User2::getAge, 0).and()
+                .le(User2::getAge, 50)//
+            )//
             .list();
         System.out.println(users);
     }

@@ -5,7 +5,6 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import cn.featherfly.common.tuple.Tuple2;
-
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,13 +12,13 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityGreatThanExpression2.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityGreatThanExpression2<E, E2, C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends EntityGreatThanExpressionBase2<E, E2, C, L> {
+    extends EntityGreatThanExpression<E, C, L> {
 
     /**
      * great than. 大于.

@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.nl;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,15 +12,15 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityNotLikeExpression4.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityNotLikeExpression4<E, E2, E3, E4, C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends EntityNotLikeExpressionBase4<E, E2, E3, E4, C, L> {
+    extends EntityNotLikeExpression<E, C, L> {
 
     /**
      * not like value.
@@ -30,7 +29,7 @@ public interface EntityNotLikeExpression4<E, E2, E3, E4, C extends ConditionExpr
      * @return the LogicExpression
      */
     L nl(Consumer<Tuple4<NotLikeEntityExpression<E>, NotLikeEntityExpression<E2>, NotLikeEntityExpression<E3>,
-            NotLikeEntityExpression<E4>>> notLikeEntityExpressions);
+        NotLikeEntityExpression<E4>>> notLikeEntityExpressions);
 
     /**
      * not like value.
@@ -39,5 +38,5 @@ public interface EntityNotLikeExpression4<E, E2, E3, E4, C extends ConditionExpr
      * @return the LogicExpression
      */
     L nl(FoConsumer<NotLikeEntityExpression<E>, NotLikeEntityExpression<E2>, NotLikeEntityExpression<E3>,
-            NotLikeEntityExpression<E4>> notLikeEntityExpressions);
+        NotLikeEntityExpression<E4>> notLikeEntityExpressions);
 }

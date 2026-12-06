@@ -19,8 +19,6 @@ import org.testng.annotations.Test;
 
 import cn.featherfly.common.db.Table;
 import cn.featherfly.common.lang.Lang;
-import cn.featherfly.hammer.sqldb.jdbc.vo.r.Order;
-import cn.featherfly.hammer.sqldb.jdbc.vo.r.UserInfo;
 
 /**
  * RepositorySqlQueryJoin1Test.
@@ -131,23 +129,7 @@ public class RepositorySqlQueryJoin2Test extends AbstractRepositorySqlQueryTest 
 
     @Test
     void joinCondition() {
-        List<Map<String, Serializable>> list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .join("order").on("user1") //
-            .where() //
-            .eq2("name", "羽飞") //
-            .and().eq3("no", "no:1") //
-            .list();
-        assertEquals(list.size(), 1);
-
-        list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .join("order").on("user1") //
-            .where() //
-            .eq2(UserInfo::getName, "羽飞") //
-            .and().eq3(Order::getNo, "no:1") //
-            .list();
-        assertEquals(list.size(), 1);
+        List<Map<String, Serializable>> list = null;
 
         list = query.find("user").fetch("username", "password", "age") //
             .join("user_info").on("user_id") //

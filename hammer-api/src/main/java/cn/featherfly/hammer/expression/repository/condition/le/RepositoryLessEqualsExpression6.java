@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.le;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type LogicExpression
  */
 public interface RepositoryLessEqualsExpression6<C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends RepositoryLessEqualsExpressionBase6<C, L> {
+    extends RepositoryLessEqualsExpression<C, L> {
     /**
      * less equals.
      *
@@ -34,7 +33,7 @@ public interface RepositoryLessEqualsExpression6<C extends ConditionExpression, 
      * @param lessEqualsExpressions the less equals expressions
      * @return the LogicExpression
      */
-    L le(SiConsumer<LessEqualsRepositoryExpression, LessEqualsRepositoryExpression,
-        LessEqualsRepositoryExpression, LessEqualsRepositoryExpression, LessEqualsRepositoryExpression,
+    L le(SiConsumer<LessEqualsRepositoryExpression, LessEqualsRepositoryExpression, LessEqualsRepositoryExpression,
+        LessEqualsRepositoryExpression, LessEqualsRepositoryExpression,
         LessEqualsRepositoryExpression> lessEqualsExpressions);
 }

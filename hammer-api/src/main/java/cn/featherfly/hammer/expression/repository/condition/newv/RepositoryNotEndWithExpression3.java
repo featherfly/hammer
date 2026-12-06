@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.newv;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotEndWithExpression3<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotEndWithExpressionBase3<C, L> {
+    extends RepositoryNotEndWithExpression<C, L> {
 
     /**
      * not end with.
@@ -25,7 +24,8 @@ public interface RepositoryNotEndWithExpression3<C extends ConditionExpression, 
      * @param notEndWithExpressions the not end with expressions
      * @return the LogicExpression
      */
-    L newv(Consumer<Tuple3<NotEndWithRepositoryExpression, NotEndWithRepositoryExpression, NotEndWithRepositoryExpression>> notEndWithExpressions);
+    L newv(Consumer<Tuple3<NotEndWithRepositoryExpression, NotEndWithRepositoryExpression,
+        NotEndWithRepositoryExpression>> notEndWithExpressions);
 
     /**
      * not end with.
@@ -33,5 +33,6 @@ public interface RepositoryNotEndWithExpression3<C extends ConditionExpression, 
      * @param notEndWithExpressions the not end with expressions
      * @return the LogicExpression
      */
-    L newv(ThConsumer<NotEndWithRepositoryExpression, NotEndWithRepositoryExpression, NotEndWithRepositoryExpression> notEndWithExpressions);
+    L newv(ThConsumer<NotEndWithRepositoryExpression, NotEndWithRepositoryExpression,
+        NotEndWithRepositoryExpression> notEndWithExpressions);
 }

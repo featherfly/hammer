@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.in;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryInExpression4<C extends ConditionExpression, L extends LogicExpression<C, L>>
-    extends RepositoryInExpressionBase4<C, L> {
+    extends RepositoryInExpression<C, L> {
     /**
      * in.
      *

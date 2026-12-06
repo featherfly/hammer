@@ -92,10 +92,11 @@ public class EntitySqlQueryJoinTest extends JdbcTestBase {
 
         Integer id = 1;
 
-        user = query.find(User.class).join(UserInfo::getUser).where().eq2(UserInfo::getId, 1).single();
+        user = query.find(User.class).join(UserInfo::getUser).where().eq((e1, e2) -> e2.accept(UserInfo::getId, 1))
+            .single();
 
         Tuple2<User, UserInfo> userUserInfo = query.find(User.class).join(UserInfo::getUser).fetch().where()
-            .eq2(UserInfo::getId, id).single();
+            .eq((e1, e2) -> e2.accept(UserInfo::getId, id)).single();
         assertEquals(userUserInfo.get1().getId(), id);
         assertEquals(userUserInfo.get1().getUser().getId(), userUserInfo.get0().getId());
 
@@ -177,7 +178,8 @@ public class EntitySqlQueryJoinTest extends JdbcTestBase {
         user = query.find(User.class).join(UserInfo::getUser).where().eq(User::getId, userId).single();
         assertEquals(user.getId(), userId);
 
-        user = query.find(User.class).join(UserInfo::getUser).where().eq2(UserInfo::getId, userInfoId).single();
+        user = query.find(User.class).join(UserInfo::getUser).where()
+            .eq((e1, e2) -> e2.accept(UserInfo::getId, userInfoId)).single();
         assertEquals(user.getId(), userId);
 
         user = query.find(User.class).join(UserInfo::getUser).where()

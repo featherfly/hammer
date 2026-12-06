@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.eq;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple5;
-
 import cn.featherfly.common.function.FiConsumer;
+import cn.featherfly.common.tuple.Tuple5;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryEqualsExpression5<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryEqualsExpressionBase5<C, L> {
+    extends RepositoryEqualsExpression<C, L> {
     /**
      * equals. 等于.
      *
@@ -25,7 +24,7 @@ public interface RepositoryEqualsExpression5<C extends ConditionExpression, L ex
      * @return the LogicExpression
      */
     L eq(Consumer<Tuple5<EqualsRepositoryExpression, EqualsRepositoryExpression, EqualsRepositoryExpression,
-            EqualsRepositoryExpression, EqualsRepositoryExpression>> equalsRepositoryExpressions);
+        EqualsRepositoryExpression, EqualsRepositoryExpression>> equalsRepositoryExpressions);
 
     /**
      * equals. 等于.
@@ -34,5 +33,5 @@ public interface RepositoryEqualsExpression5<C extends ConditionExpression, L ex
      * @return the LogicExpression
      */
     L eq(FiConsumer<EqualsRepositoryExpression, EqualsRepositoryExpression, EqualsRepositoryExpression,
-            EqualsRepositoryExpression, EqualsRepositoryExpression> equalsRepositoryExpressions);
+        EqualsRepositoryExpression, EqualsRepositoryExpression> equalsRepositoryExpressions);
 }

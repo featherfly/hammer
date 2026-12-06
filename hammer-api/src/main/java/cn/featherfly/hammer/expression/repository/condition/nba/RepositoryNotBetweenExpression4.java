@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.nba;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type LogicExpression
  */
 public interface RepositoryNotBetweenExpression4<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotBetweenExpressionBase4<C, L> {
+    extends RepositoryNotBetweenExpression<C, L> {
 
     /**
      * not between and.
@@ -25,7 +24,8 @@ public interface RepositoryNotBetweenExpression4<C extends ConditionExpression, 
      * @param notBetweenExpressions the not between expressions
      * @return the LogicExpression
      */
-    L nba(Consumer<Tuple4<NotBetweenRepositoryExpression, NotBetweenRepositoryExpression, NotBetweenRepositoryExpression, NotBetweenRepositoryExpression>> notBetweenExpressions);
+    L nba(Consumer<Tuple4<NotBetweenRepositoryExpression, NotBetweenRepositoryExpression,
+        NotBetweenRepositoryExpression, NotBetweenRepositoryExpression>> notBetweenExpressions);
 
     /**
      * not between and.
@@ -33,5 +33,6 @@ public interface RepositoryNotBetweenExpression4<C extends ConditionExpression, 
      * @param notBetweenExpressions the not between expressions
      * @return the LogicExpression
      */
-    L nba(FoConsumer<NotBetweenRepositoryExpression, NotBetweenRepositoryExpression, NotBetweenRepositoryExpression, NotBetweenRepositoryExpression> notBetweenExpressions);
+    L nba(FoConsumer<NotBetweenRepositoryExpression, NotBetweenRepositoryExpression, NotBetweenRepositoryExpression,
+        NotBetweenRepositoryExpression> notBetweenExpressions);
 }

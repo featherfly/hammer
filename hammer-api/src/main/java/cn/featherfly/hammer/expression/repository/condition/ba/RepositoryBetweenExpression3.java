@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.ba;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type LogicExpression
  */
 public interface RepositoryBetweenExpression3<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryBetweenExpressionBase3<C, L> {
+    extends RepositoryBetweenExpression<C, L> {
 
     /**
      * between and.
@@ -25,7 +24,8 @@ public interface RepositoryBetweenExpression3<C extends ConditionExpression, L e
      * @param betweenExpressions the between expressions
      * @return the LogicExpression
      */
-    L ba(Consumer<Tuple3<BetweenRepositoryExpression, BetweenRepositoryExpression, BetweenRepositoryExpression>> betweenExpressions);
+    L ba(Consumer<Tuple3<BetweenRepositoryExpression, BetweenRepositoryExpression,
+        BetweenRepositoryExpression>> betweenExpressions);
 
     /**
      * between and.
@@ -33,5 +33,6 @@ public interface RepositoryBetweenExpression3<C extends ConditionExpression, L e
      * @param betweenExpressions the between expressions
      * @return the LogicExpression
      */
-    L ba(ThConsumer<BetweenRepositoryExpression, BetweenRepositoryExpression, BetweenRepositoryExpression> betweenExpressions);
+    L ba(ThConsumer<BetweenRepositoryExpression, BetweenRepositoryExpression,
+        BetweenRepositoryExpression> betweenExpressions);
 }

@@ -9,7 +9,7 @@ import cn.featherfly.common.operator.SortOperator;
  * @author zhongj
  * @param <S> the generic type
  */
-public interface SortExpression3<S extends SortedExpression3<S>> extends SortExpressionBase3<S> {
+public interface SortExpression3<S extends SortedExpression3<S>> extends SortExpression<S> {
 
     /**
      * order.

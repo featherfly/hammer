@@ -38,63 +38,10 @@ public class SqlDeleterJoin5Test extends AbstractDeleterTest {
         assertEquals(load.getNo(), order.getNo());
         assertEquals(load.getAppId(), order.getAppId());
 
-        int result = deleter.delete(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, e5, j) -> e1.property(Order2::getUser3) //
-                .eq(j.property(User::getId))) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .and().eq6(user3::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
+        int result = -1;
 
         // ----------------------------------------------------------------------------------------------------------------
 
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
-                .eq(j.property(User::getId))) //
-            .join(User.class).on((e1, e2, e3, e4, e5, j) -> e1.property(Order2::getUser3) //
-                .eq(j.property(User::getId))) //
-            .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
-            .and().eq3(User::getUsername, updateUser.getUsername()) //
-            .and().eq4(User::getUsername, user1.getUsername()) //
-            .and().eq5(User::getUsername, user2.getUsername()) //
-            .and().eq6(User::getUsername, user3.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
         load = hammer.get(order);
         assertEquals(load.getId(), order.getId());
         assertEquals(load.getNo(), order.getNo());
@@ -210,6 +157,64 @@ public class SqlDeleterJoin5Test extends AbstractDeleterTest {
             .and().property((e1, e2, e3, e4, e5, e6) -> e4.property(User::getUsername).eq(user1.getUsername())) //
             .and().property((e1, e2, e3, e4, e5, e6) -> e5.property(User::getUsername).eq(user2.getUsername())) //
             .and().property((e1, e2, e3, e4, e5, e6) -> e6.property(User::getUsername).eq(user3.getUsername())) //
+            .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertNull(load);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        hammer.save(order);
+        load = hammer.get(order);
+        assertEquals(load.getId(), order.getId());
+        assertEquals(load.getNo(), order.getNo());
+        assertEquals(load.getAppId(), order.getAppId());
+
+        result = deleter.delete(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, e5, j) -> e1.property(Order2::getUser3) //
+                .eq(j.property(User::getId))) //
+            .where((e1, e2, e3, e4, e5, e6) -> e2.eq(User::getUsername, createUser.getUsername())
+                .and(e3.eq(User::getUsername, updateUser.getUsername()))
+                .and(e4.eq(User::getUsername, user1.getUsername())).and(e5.eq(User::getUsername, user2.getUsername()))
+                .and(e6.eq(User::getUsername, user3.getUsername()))) //
+            .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertNull(load);
+        // ----------------------------------------------------------------------------------------------------------------
+
+        hammer.save(order);
+        load = hammer.get(order);
+        assertEquals(load.getId(), order.getId());
+        assertEquals(load.getNo(), order.getNo());
+        assertEquals(load.getAppId(), order.getAppId());
+
+        result = deleter.delete(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, j) -> e1.property(Order2::getUpdateUser) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, j) -> e1.property(Order2::getUser1) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, j) -> e1.property(Order2::getUser2) //
+                .eq(j.property(User::getId))) //
+            .join(User.class).on((e1, e2, e3, e4, e5, j) -> e1.property(Order2::getUser3) //
+                .eq(j.property(User::getId))) //
+            .where((e1, e2, e3, e4, e5, e6) -> e2.property(User::getUsername).eq(createUser.getUsername())
+                .and(e3.property(User::getUsername).eq(updateUser.getUsername()))
+                .and(e4.property(User::getUsername).eq(user1.getUsername()))
+                .and(e5.property(User::getUsername).eq(user2.getUsername()))
+                .and(e6.property(User::getUsername).eq(user3.getUsername()))) //
             .execute();
         assertEquals(result, 1);
 
@@ -389,213 +394,10 @@ public class SqlDeleterJoin5Test extends AbstractDeleterTest {
         assertEquals(load.getNo(), order.getNo());
         assertEquals(load.getAppId(), order.getAppId());
 
-        int result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on(USER_FIELD_ID, ORDER_FIELD_CREATE_USER) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .and().eq6(user3::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
+        int result = -1;
 
         // ----------------------------------------------------------------------------------------------------------------
 
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on(USER_FIELD_ID, ORDER_FIELD_CREATE_USER) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
-            .and().eq3(User::getUsername, updateUser.getUsername()) //
-            .and().eq4(User::getUsername, user1.getUsername()) //
-            .and().eq5(User::getUsername, user2.getUsername()) //
-            .and().eq6(User::getUsername, user3.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on(on -> on.joinField(USER_FIELD_ID).sourceField(ORDER_FIELD_CREATE_USER)) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .and().eq6(user3::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on(on -> on.sourceField(ORDER_FIELD_CREATE_USER)) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .and().eq6(user3::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER).eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .and().eq3(updateUser::getUsername) //
-            .and().eq4(user1::getUsername) //
-            .and().eq5(user2::getUsername) //
-            .and().eq6(user3::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(USER_FIELD_USERNAME, createUser.getUsername()) //
-            .and().eq3(USER_FIELD_USERNAME, updateUser.getUsername()) //
-            .and().eq4(USER_FIELD_USERNAME, user1.getUsername()) //
-            .and().eq5(USER_FIELD_USERNAME, user2.getUsername()) //
-            .and().eq6(USER_FIELD_USERNAME, user3.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
-        load = hammer.get(order);
-        assertEquals(load.getId(), order.getId());
-        assertEquals(load.getNo(), order.getNo());
-        assertEquals(load.getAppId(), order.getAppId());
-
-        result = deleter.delete(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
-            .and().eq3(User::getUsername, updateUser.getUsername()) //
-            .and().eq4(User::getUsername, user1.getUsername()) //
-            .and().eq5(User::getUsername, user2.getUsername()) //
-            .and().eq6(User::getUsername, user3.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertNull(load);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        hammer.save(order);
         load = hammer.get(order);
         assertEquals(load.getId(), order.getId());
         assertEquals(load.getNo(), order.getNo());
@@ -773,6 +575,37 @@ public class SqlDeleterJoin5Test extends AbstractDeleterTest {
             .and().field((r1, r2, r3, r4, r5, r6) -> r4.field(USER_FIELD_USERNAME).eq(user1.getUsername())) //
             .and().field((r1, r2, r3, r4, r5, r6) -> r5.field(USER_FIELD_USERNAME).eq(user2.getUsername())) //
             .and().field((r1, r2, r3, r4, r5, r6) -> r6.field(USER_FIELD_USERNAME).eq(user3.getUsername())) //
+            .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertNull(load);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        hammer.save(order);
+        load = hammer.get(order);
+        assertEquals(load.getId(), order.getId());
+        assertEquals(load.getNo(), order.getNo());
+        assertEquals(load.getAppId(), order.getAppId());
+
+        result = deleter.delete(ORDER_TABLE) //
+            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .join(USER_TABLE).on((e1, e2, j) -> e1.field(ORDER_FIELD_UPDATE_USER) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .join(USER_TABLE).on((e1, e2, e3, j) -> e1.field(ORDER_FIELD_USER1) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .join(USER_TABLE).on((e1, e2, e3, e4, j) -> e1.field(ORDER_FIELD_USER2) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .join(USER_TABLE).on((e1, e2, e3, e4, e5, j) -> e1.field(ORDER_FIELD_USER3) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .where((r1, r2, r3, r4, r5, r6) -> r2.field(USER_FIELD_USERNAME).eq(createUser.getUsername())
+                .and(r3.field(USER_FIELD_USERNAME).eq(updateUser.getUsername())) //
+                .and(r4.field(USER_FIELD_USERNAME).eq(user1.getUsername())) //
+                .and(r5.field(USER_FIELD_USERNAME).eq(user2.getUsername())) //
+                .and(r6.field(USER_FIELD_USERNAME).eq(user3.getUsername())) //
+            ) //
             .execute();
         assertEquals(result, 1);
 

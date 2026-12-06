@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.ne;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotEqualsExpression6<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotEqualsExpressionBase6<C, L> {
+    extends RepositoryNotEqualsExpression<C, L> {
 
     /**
      * not equals. 不等于.
@@ -26,8 +25,8 @@ public interface RepositoryNotEqualsExpression6<C extends ConditionExpression, L
      * @return the LogicExpression
      */
     L ne(Consumer<Tuple6<NotEqualsRepositoryExpression, NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
-            NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
-            NotEqualsRepositoryExpression>> equalsRepositoryExpressions);
+        NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
+        NotEqualsRepositoryExpression>> equalsRepositoryExpressions);
 
     /**
      * not equals. 不等于.
@@ -36,6 +35,6 @@ public interface RepositoryNotEqualsExpression6<C extends ConditionExpression, L
      * @return the LogicExpression
      */
     L ne(SiConsumer<NotEqualsRepositoryExpression, NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
-            NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
-            NotEqualsRepositoryExpression> equalsRepositoryExpressions);
+        NotEqualsRepositoryExpression, NotEqualsRepositoryExpression,
+        NotEqualsRepositoryExpression> equalsRepositoryExpressions);
 }

@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.sw;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple5;
-
 import cn.featherfly.common.function.FiConsumer;
+import cn.featherfly.common.tuple.Tuple5;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -22,7 +21,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface EntityStartWithExpression5<E, E2, E3, E4, E5, C extends ConditionExpression,
-    L extends LogicExpression<C, L>> extends EntityStartWithExpressionBase5<E, E2, E3, E4, E5, C, L> {
+    L extends LogicExpression<C, L>> extends EntityStartWithExpression<E, C, L> {
 
     /**
      * start with value. 以value开始.

@@ -324,7 +324,7 @@ public class SqlDeleterTest extends AbstractDeleterTest {
             e1.property(UserInfo2::getUserId) //
                 .eq(e2.property(User::getId))) //
             .where() //
-            .eq2(user::getUsername) //
+            .eq((e1,e2) -> e2.accept(user::getUsername)) //
             .execute();
         assertEquals(result, 1);
 

@@ -8,10 +8,9 @@ import java.util.List;
 
 import org.testng.annotations.Test;
 
+import cn.featherfly.common.repository.IgnoreStrategy;
 import cn.featherfly.common.tuple.Tuple2;
 import cn.featherfly.common.tuple.Tuple3;
-
-import cn.featherfly.common.repository.IgnoreStrategy;
 import cn.featherfly.hammer.sqldb.jdbc.vo.s.Order2;
 import cn.featherfly.hammer.sqldb.jdbc.vo.s.User2;
 
@@ -68,7 +67,7 @@ public class EntitySqlQueryJoin2Test extends AbstractEntitySqlQueryJoinTest {
             .join(User2.class).on(Order2::getCreateUser, User2::getId) //
             .join(User2.class).on(Order2::getUser1, User2::getId) //
             .where() //
-            .eq2(User2::getId, uid1) //
+            .eq((e1, e2, e3) -> e2.accept(User2::getId, uid1))//
             .single();
         assertNotNull(order);
         assertEquals(order.getId(), oid1);
@@ -94,7 +93,7 @@ public class EntitySqlQueryJoin2Test extends AbstractEntitySqlQueryJoinTest {
             .join(Order2.class).on(Order2::getCreateUser) //
             .join(Order2.class).on(Order2::getUser1) //
             .where() //
-            .eq2(Order2::getId, oid1) //
+            .eq((e1, e2, e3) -> e2.accept(Order2::getId, oid1))//
             .list();
         for (User2 user : users) {
             assertNotNull(user);
@@ -107,7 +106,7 @@ public class EntitySqlQueryJoin2Test extends AbstractEntitySqlQueryJoinTest {
             .join(Order2.class).on(Order2::getCreateUser).fetch() //
             .join(Order2.class).on(Order2::getUser1).fetch() //
             .where() //
-            .eq2(Order2::getId, oid1) //
+            .eq((e1, e2, e3) -> e2.accept(Order2::getId, oid1))//
             .list();
         for (Tuple3<User2, Order2, Order2> userOrder : userOrders) {
             assertNotNull(userOrder);
@@ -119,12 +118,11 @@ public class EntitySqlQueryJoin2Test extends AbstractEntitySqlQueryJoinTest {
 
     @Test
     void testJoin_E_R1R2_on2__() {
-
         List<Tuple3<User2, Order2, Order2>> userOrders = query.find(User2.class) //
             .join(Order2.class).on(Order2::getCreateUser).fetch() //
             .join(Order2.class).on(Order2::getUser1).fetch() //
             .where() //
-            .eq2(Order2::getId, oid1) //
+            .eq((e1, e2, e3) -> e2.accept(Order2::getId, oid1))//
             .list();
         for (Tuple3<User2, Order2, Order2> userOrder : userOrders) {
             assertNotNull(userOrder);

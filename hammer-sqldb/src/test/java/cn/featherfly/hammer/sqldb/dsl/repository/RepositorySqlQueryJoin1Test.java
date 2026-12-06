@@ -23,7 +23,6 @@ import cn.featherfly.common.lang.Lang;
 import cn.featherfly.common.repository.IgnoreStrategy;
 import cn.featherfly.common.repository.SimpleAliasRepository;
 import cn.featherfly.common.tuple.Tuple2;
-import cn.featherfly.hammer.sqldb.jdbc.vo.r.UserInfo;
 import cn.featherfly.hammer.sqldb.jdbc.vo.s.Order2;
 import cn.featherfly.hammer.sqldb.jdbc.vo.s.User2;
 
@@ -234,20 +233,7 @@ public class RepositorySqlQueryJoin1Test extends AbstractRepositorySqlQueryTest 
         //                .join("user_info").on("user_id") //
         //                .where().eq("user_info", "name", "羽飞") //
         //                .list();
-        List<Map<String, Serializable>> list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where().eq2("name", "羽飞") //
-            .list();
-        assertEquals(list.size(), 1);
-
-        //        list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
-        //                .eq(1, "name", "羽飞").list();
-        list = query.find("user").fetch("username", "password", "age") //
-            .join("user_info").on("user_id") //
-            .where() //
-            .eq2(UserInfo::getName, "羽飞") //
-            .list();
-        assertEquals(list.size(), 1);
+        List<Map<String, Serializable>> list = null;
 
         list = query.find("user").fetch("username", "password", "age").join("user_info").on("user_id").where()
             .eq((r1, r2) -> r2.accept("name", "羽飞")).list();

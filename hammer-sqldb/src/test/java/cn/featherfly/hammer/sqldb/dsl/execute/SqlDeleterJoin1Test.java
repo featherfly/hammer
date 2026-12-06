@@ -38,7 +38,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
             .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
                 .eq(j.property(User::getId))) //
             .where() //
-            .eq2(createUser::getUsername) //
+            .eq((e1, e2) -> e2.accept(createUser::getUsername)) //
             .execute();
         assertEquals(result, 1);
 
@@ -57,7 +57,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
             .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
                 .eq(j.property(User::getId))) //
             .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
+            .eq((e1, e2) -> e2.accept(User::getUsername, createUser.getUsername())) //
             .execute();
         assertEquals(result, 1);
 
@@ -260,7 +260,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
         int result = deleter.delete(ORDER_TABLE) //
             .join(USER_TABLE).on(USER_FIELD_ID, ORDER_FIELD_CREATE_USER) //
             .where() //
-            .eq2(createUser::getUsername) //
+            .eq((e1, e2) -> e2.accept(createUser::getUsername))//
             .execute();
         assertEquals(result, 1);
 
@@ -278,7 +278,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
         result = deleter.delete(ORDER_TABLE) //
             .join(USER_TABLE).on(USER_FIELD_ID, ORDER_FIELD_CREATE_USER) //
             .where() //
-            .eq2(USER_FIELD_USERNAME, createUser.getUsername()) //
+            .eq((e1, e2) -> e2.accept(USER_FIELD_USERNAME, createUser.getUsername())) //
             .execute();
         assertEquals(result, 1);
 
@@ -296,7 +296,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
         result = deleter.delete(ORDER_TABLE) //
             .join(USER_TABLE).on(on -> on.joinField(USER_FIELD_ID).sourceField(ORDER_FIELD_CREATE_USER)) //
             .where() //
-            .eq2(createUser::getUsername) //
+            .eq((e1, e2) -> e2.accept(createUser::getUsername)) //
             .execute();
         assertEquals(result, 1);
 
@@ -314,7 +314,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
         result = deleter.delete(ORDER_TABLE) //
             .join(USER_TABLE).on(on -> on.sourceField(ORDER_FIELD_CREATE_USER)) //
             .where() //
-            .eq2(createUser::getUsername) //
+            .eq((e1, e2) -> e2.accept(createUser::getUsername)) //
             .execute();
         assertEquals(result, 1);
 
@@ -333,7 +333,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
             .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
                 .eq(j.field(USER_FIELD_ID))) //
             .where() //
-            .eq2(createUser::getUsername) //
+            .eq((e1, e2) -> e2.accept(createUser::getUsername)) //
             .execute();
         assertEquals(result, 1);
 
@@ -352,7 +352,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
             .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
                 .eq(j.field(USER_FIELD_ID))) //
             .where() //
-            .eq2(USER_FIELD_USERNAME, createUser.getUsername()) //
+            .eq((e1, e2) -> e2.accept(USER_FIELD_USERNAME, createUser.getUsername())) //
             .execute();
         assertEquals(result, 1);
 
@@ -371,7 +371,7 @@ public class SqlDeleterJoin1Test extends AbstractDeleterTest {
             .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
                 .eq(j.field(USER_FIELD_ID))) //
             .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
+            .eq((e1, e2) -> e2.accept(User::getUsername, createUser.getUsername())) //
             .execute();
         assertEquals(result, 1);
 

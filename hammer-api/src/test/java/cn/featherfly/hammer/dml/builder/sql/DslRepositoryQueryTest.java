@@ -208,23 +208,18 @@ public class DslRepositoryQueryTest {
             .asc("name").mapper(User.class).list();
 
         query.find(data).join("").on("").where().eq("", 1).and().lt("age", 18).and().group().gt("score", 80) //
-            .sort().asc2("name") //
             .mapper(User.class).list();
         query.find(data).join("").on("").join("").on("") //
             .where().eq("", 1).and().lt("age", 18).and().group().gt("score", 80) //
-            .sort().asc3("name") //
             .mapper(User.class).list();
         query.find(data).join("").on("").join("").on("").join("").on("") //
             .where().eq("", 1).and().lt("age", 18).and().group().gt("score", 80)//
-            .sort().asc4("name") //
             .mapper(User.class).list();
         query.find(data).join("").on("").join("").on("").join("").on("").join("").on("") //
             .where().eq("", 1).and().lt("age", 18).and().group().gt("score", 80) //
-            .sort().asc5("name") //
             .mapper(User.class).list();
         query.find(data).join("").on("").join("").on("").join("").on("").join("").on("").join("").on("")//
             .where().eq("", 1).and().lt("age", 18).and().group().gt("score", 80)//
-            .sort().asc6("name") //
             .mapper(User.class).list();
 
         User user = null;

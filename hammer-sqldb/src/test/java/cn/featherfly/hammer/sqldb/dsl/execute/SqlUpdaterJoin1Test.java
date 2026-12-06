@@ -51,33 +51,7 @@ public class SqlUpdaterJoin1Test extends AbstractUpdaterTest {
         String tradeNo = "tradeNo_" + System.currentTimeMillis();
         order.setTradeNo(tradeNo);
 
-        int result = updater.update(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .set(order::getTradeNo) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getTradeNo(), tradeNo);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        tradeNo = "tradeNo_" + System.currentTimeMillis();
-
-        result = updater.update(Order2.class) //
-            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
-                .eq(j.property(User::getId))) //
-            .set(Order2::getTradeNo, tradeNo) //
-            .where() //
-            .eq2(User::getUsername, createUser.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getTradeNo(), tradeNo);
+        int result = -1;
 
         // ----------------------------------------------------------------------------------------------------------------
 
@@ -105,6 +79,36 @@ public class SqlUpdaterJoin1Test extends AbstractUpdaterTest {
             .set(Order2::getTradeNo, tradeNo) //
             .where() //
             .eq((e1, e2) -> e2.accept(User::getUsername, createUser.getUsername())) //
+            .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertEquals(load.getTradeNo(), tradeNo);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        tradeNo = "tradeNo_" + System.currentTimeMillis();
+
+        result = updater.update(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .set(Order2::getTradeNo, tradeNo) //
+            .where((e1, e2) -> e2.eq(User::getUsername, createUser.getUsername())) //
+            .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertEquals(load.getTradeNo(), tradeNo);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        tradeNo = "tradeNo_" + System.currentTimeMillis();
+
+        result = updater.update(Order2.class) //
+            .join(User.class).on((e1, j) -> e1.property(Order2::getCreateUser) //
+                .eq(j.property(User::getId))) //
+            .set(Order2::getTradeNo, tradeNo) //
+            .where((e1, e2) -> e2.property(User::getUsername).eq(createUser.getUsername())) //
             .execute();
         assertEquals(result, 1);
 
@@ -272,34 +276,7 @@ public class SqlUpdaterJoin1Test extends AbstractUpdaterTest {
         int result = -1;
 
         String no = "no_" + System.currentTimeMillis();
-        result = updater.update(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .set(ORDER_FIELD_NO, no) //
-            .where() //
-            .eq2(createUser::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getNo(), no);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        no = "no_" + System.currentTimeMillis();
-
-        result = updater.update(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .set(Order2::getNo, no) //
-            .where() //
-            .eq(Order2::getId, order.getId()) //
-            .and().eq2(User::getUsername, createUser.getUsername()) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getNo(), no);
+        result = -1;
 
         // ----------------------------------------------------------------------------------------------------------------
 
@@ -329,41 +306,6 @@ public class SqlUpdaterJoin1Test extends AbstractUpdaterTest {
             .where() //
             .eq((e1, e2) -> e1.accept(Order2::getId, order.getId())) //
             .and().eq((e1, e2) -> e2.accept(User::getUsername, createUser.getUsername())) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getNo(), no);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        no = "no_" + System.currentTimeMillis();
-        order.setNo(no);
-
-        result = updater.update(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .set(order::getNo) //
-            .where() //
-            .eq(order::getId) //
-            .and().eq2(createUser::getUsername) //
-            .execute();
-        assertEquals(result, 1);
-
-        load = hammer.get(order);
-        assertEquals(load.getNo(), no);
-
-        // ----------------------------------------------------------------------------------------------------------------
-
-        no = "no_" + System.currentTimeMillis();
-
-        result = updater.update(ORDER_TABLE) //
-            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
-                .eq(j.field(USER_FIELD_ID))) //
-            .set(Order2::getNo, no) //
-            .where() //
-            .eq(Order2::getId, order.getId()) //
-            .and().eq2(User::getUsername, createUser.getUsername()) //
             .execute();
         assertEquals(result, 1);
 
@@ -399,6 +341,22 @@ public class SqlUpdaterJoin1Test extends AbstractUpdaterTest {
             .eq((e1, e2) -> e1.accept(Order2::getId, order.getId())) //
             .and().eq((e1, e2) -> e2.accept(User::getUsername, createUser.getUsername())) //
             .execute();
+        assertEquals(result, 1);
+
+        load = hammer.get(order);
+        assertEquals(load.getNo(), no);
+
+        // ----------------------------------------------------------------------------------------------------------------
+
+        no = "no_" + System.currentTimeMillis();
+
+        result = updater.update(ORDER_TABLE) //
+            .join(USER_TABLE).on((e1, j) -> e1.field(ORDER_FIELD_CREATE_USER) //
+                .eq(j.field(USER_FIELD_ID))) //
+            .set(Order2::getNo, no) //
+            .where((e1, e2) -> e1.field(USER_FIELD_ID).eq(order.getId())
+                .and(e2.field(USER_FIELD_USERNAME).eq(createUser.getUsername())) //
+            ).execute();
         assertEquals(result, 1);
 
         load = hammer.get(order);

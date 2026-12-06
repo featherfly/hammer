@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.co;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryContainsExpression6<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryContainsExpressionBase6<C, L> {
+    extends RepositoryContainsExpression<C, L> {
 
     /**
      * contains value.
@@ -26,8 +25,8 @@ public interface RepositoryContainsExpression6<C extends ConditionExpression, L 
      * @return the LogicExpression
      */
     L co(Consumer<Tuple6<ContainsRepositoryExpression, ContainsRepositoryExpression, ContainsRepositoryExpression,
-            ContainsRepositoryExpression, ContainsRepositoryExpression,
-            ContainsRepositoryExpression>> containsRepositoryExpressions);
+        ContainsRepositoryExpression, ContainsRepositoryExpression,
+        ContainsRepositoryExpression>> containsRepositoryExpressions);
 
     /**
      * contains value.
@@ -36,6 +35,6 @@ public interface RepositoryContainsExpression6<C extends ConditionExpression, L 
      * @return the LogicExpression
      */
     L co(SiConsumer<ContainsRepositoryExpression, ContainsRepositoryExpression, ContainsRepositoryExpression,
-            ContainsRepositoryExpression, ContainsRepositoryExpression,
-            ContainsRepositoryExpression> containsRepositoryExpressions);
+        ContainsRepositoryExpression, ContainsRepositoryExpression,
+        ContainsRepositoryExpression> containsRepositoryExpressions);
 }

@@ -6,6 +6,9 @@ import cn.featherfly.common.function.serializable.SerializableFunction;
 import cn.featherfly.common.lang.ArrayUtils;
 import cn.featherfly.common.lang.LambdaUtils;
 import cn.featherfly.common.lang.Lang;
+import cn.featherfly.common.operator.SortOperator;
+import cn.featherfly.common.repository.AliasField;
+import cn.featherfly.common.repository.Field;
 import cn.featherfly.hammer.expression.query.sort.SortExpression;
 
 /**
@@ -17,10 +20,100 @@ import cn.featherfly.hammer.expression.query.sort.SortExpression;
 public interface RepositorySortExpression<S extends RepositorySortedExpression<S>> extends SortExpression<S> {
 
     /**
+     * Order.
+     *
+     * @param order the order
+     * @param names the names
+     * @return the s
+     */
+    default S order(SortOperator order, Field... names) {
+        switch (order) {
+            case DESC:
+                return desc(names);
+            default:
+                return asc(names);
+        }
+    }
+
+    /**
+     * Order.
+     *
+     * @param order the order
+     * @param names the names
+     * @return the s
+     */
+    default S order(SortOperator order, AliasField names) {
+        switch (order) {
+            case DESC:
+                return desc(names);
+            default:
+                return asc(names);
+        }
+    }
+
+    /**
      * add asc field.
      *
-     * @param <T>  the generic type
-     * @param <R>  the generic type
+     * @param fields the fields
+     * @return this
+     */
+    default S asc(Field... fields) {
+        if (Lang.isEmpty(fields)) {
+            return asc(ArrayUtils.EMPTY_STRING_ARRAY);
+        }
+        String[] names = Arrays.stream(fields).map(Field::name).toArray(num -> ArrayUtils.create(String.class, num));
+        return asc(names);
+    }
+
+    /**
+     * add asc field.
+     *
+     * @param fields the fields
+     * @return this
+     */
+    default S asc(AliasField... fields) {
+        if (Lang.isEmpty(fields)) {
+            return asc(ArrayUtils.EMPTY_STRING_ARRAY);
+        }
+        String[] names = Arrays.stream(fields).map(AliasField::getAliasOrName)
+            .toArray(num -> ArrayUtils.create(String.class, num));
+        return asc(names);
+    }
+
+    /**
+     * add desc field.
+     *
+     * @param fields the fields
+     * @return this
+     */
+    default S desc(Field... fields) {
+        if (Lang.isEmpty(fields)) {
+            return desc(ArrayUtils.EMPTY_STRING_ARRAY);
+        }
+        String[] names = Arrays.stream(fields).map(Field::name).toArray(num -> ArrayUtils.create(String.class, num));
+        return desc(names);
+    }
+
+    /**
+     * add desc field.
+     *
+     * @param fields the fields
+     * @return this
+     */
+    default S desc(AliasField... fields) {
+        if (Lang.isEmpty(fields)) {
+            return desc(ArrayUtils.EMPTY_STRING_ARRAY);
+        }
+        String[] names = Arrays.stream(fields).map(AliasField::getAliasOrName)
+            .toArray(num -> ArrayUtils.create(String.class, num));
+        return desc(names);
+    }
+
+    /**
+     * add asc field.
+     *
+     * @param <T> the generic type
+     * @param <R> the generic type
      * @param name 名称
      * @return this
      */
@@ -31,8 +124,8 @@ public interface RepositorySortExpression<S extends RepositorySortedExpression<S
     /**
      * add asc field.
      *
-     * @param <T>   the generic type
-     * @param <R>   the generic type
+     * @param <T> the generic type
+     * @param <R> the generic type
      * @param names 名称
      * @return this
      */
@@ -41,15 +134,15 @@ public interface RepositorySortExpression<S extends RepositorySortedExpression<S
             return asc(ArrayUtils.EMPTY_STRING_ARRAY);
         }
         String[] ss = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-                .toArray(num -> ArrayUtils.create(String.class, num));
+            .toArray(num -> ArrayUtils.create(String.class, num));
         return asc(ss);
     }
 
     /**
      * add desc field.
      *
-     * @param <T>  the generic type
-     * @param <R>  the generic type
+     * @param <T> the generic type
+     * @param <R> the generic type
      * @param name 名称
      * @return this
      */
@@ -60,8 +153,8 @@ public interface RepositorySortExpression<S extends RepositorySortedExpression<S
     /**
      * add desc field.
      *
-     * @param <T>   the generic type
-     * @param <R>   the generic type
+     * @param <T> the generic type
+     * @param <R> the generic type
      * @param names 名称
      * @return this
      */
@@ -70,7 +163,7 @@ public interface RepositorySortExpression<S extends RepositorySortedExpression<S
             return desc(ArrayUtils.EMPTY_STRING_ARRAY);
         }
         String[] ss = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-                .toArray(num -> ArrayUtils.create(String.class, num));
+            .toArray(num -> ArrayUtils.create(String.class, num));
         return desc(ss);
     }
 }

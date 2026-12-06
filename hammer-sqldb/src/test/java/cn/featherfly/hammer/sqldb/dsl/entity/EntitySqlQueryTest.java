@@ -487,7 +487,7 @@ public class EntitySqlQueryTest extends JdbcTestBase {
         };
 
         users = query.find(User.class).join(UserInfo::getUser).where().eq(User::getId, user.getId()) //
-            .and().ba2(UserInfo::getId, min, max) //
+            .and().ba((e1, e2) -> e2.accept(UserInfo::getId, min, max)) //
             .and().eq(User::getUsername, user.getUsername()) //
             .list();
         assertUsers.accept(users);
@@ -496,7 +496,7 @@ public class EntitySqlQueryTest extends JdbcTestBase {
             (e0, e1) -> e0.property(User::getId).eq(user.getId()) //
                 .and().property(User::getUsername) //
                 .eq(user.getUsername()) //
-        ).and().ba2(UserInfo::getId, min, max).list();
+        ).and().ba((e1, e2) -> e2.accept(UserInfo::getId, min, max)).list();
         assertUsers.accept(users);
 
         users = query.find(User.class).join(UserInfo::getUser).where( //
@@ -1835,13 +1835,6 @@ public class EntitySqlQueryTest extends JdbcTestBase {
             .count();
         assertEquals(count, 2);
 
-        //  基于 and(g -> g.xxx)
-        count = query.find(User.class) //
-            .where() //
-            .gt(User::getId, 1) //
-            .count();
-        assertEquals(count, 2);
-
         //  混合使用1
         count = query.find(User.class) //
             .where() //
@@ -1859,14 +1852,10 @@ public class EntitySqlQueryTest extends JdbcTestBase {
         count = query.find(User.class) //
             .where() //
             .gt(User::getId, 1) //
-            .count();
-        assertEquals(count, 2);
-
-        // 混合使用，这个使用方法不建议，太难看懂了
-        count = query.find(User.class) //
-            .where() //
-            .gt(User::getId, 1) //
-            .count();
+            .and().group(g -> g.group(g1 -> g1.eq(User::getId, 2).and().eq(User::getAge, 5)) //
+                .or() //
+                .group().eq(User::getId, 3).and().eq(User::getAge, 15) //
+            ).count();
         assertEquals(count, 2);
     }
 

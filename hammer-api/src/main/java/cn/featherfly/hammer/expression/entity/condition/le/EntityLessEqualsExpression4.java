@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.le;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple4;
-
 import cn.featherfly.common.function.FoConsumer;
+import cn.featherfly.common.tuple.Tuple4;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,15 +12,15 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityLessEqualsExpression4.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityLessEqualsExpression4<E, E2, E3, E4, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityLessEqualsExpressionBase4<E, E2, E3, E4, C, L> {
+    L extends LogicExpression<C, L>> extends EntityLessEqualsExpression<E, C, L> {
 
     /**
      * less and equals. 小于等于.
@@ -30,7 +29,7 @@ public interface EntityLessEqualsExpression4<E, E2, E3, E4, C extends ConditionE
      * @return the LogicExpression
      */
     L le(Consumer<Tuple4<LessEqualsEntityExpression<E>, LessEqualsEntityExpression<E2>, LessEqualsEntityExpression<E3>,
-            LessEqualsEntityExpression<E4>>> lessEqualsEntityExpressions);
+        LessEqualsEntityExpression<E4>>> lessEqualsEntityExpressions);
 
     /**
      * less and equals. 小于等于.
@@ -38,6 +37,6 @@ public interface EntityLessEqualsExpression4<E, E2, E3, E4, C extends ConditionE
      * @param lessEqualsEntityExpressions the less equals entity expressions
      * @return the LogicExpression
      */
-    L le(FoConsumer<LessEqualsEntityExpression<E>, LessEqualsEntityExpression<E2>,
-            LessEqualsEntityExpression<E3>, LessEqualsEntityExpression<E4>> lessEqualsEntityExpressions);
+    L le(FoConsumer<LessEqualsEntityExpression<E>, LessEqualsEntityExpression<E2>, LessEqualsEntityExpression<E3>,
+        LessEqualsEntityExpression<E4>> lessEqualsEntityExpressions);
 }

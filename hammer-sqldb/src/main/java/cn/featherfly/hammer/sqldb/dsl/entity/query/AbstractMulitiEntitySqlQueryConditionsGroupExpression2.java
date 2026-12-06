@@ -191,18 +191,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression2<E1,
     }
 
     /**
-     * Asc 2.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 2
-     */
-    public EntityQuerySortedExpression2<E1, E2, RS> asc2(String... names) {
-        getRootSortBuilder().asc(tableAlias2, () -> names);
-
-        return this;
-    }
-
-    /**
      * Desc.
      *
      * @param names the names
@@ -210,18 +198,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression2<E1,
      */
     public EntityQuerySortedExpression2<E1, E2, RS> desc(String... names) {
         getRootSortBuilder().desc(tableAlias, () -> names);
-        return this;
-    }
-
-    /**
-     * Desc 2.
-     *
-     * @param names the names
-     * @return the entity query sorted expression 2
-     */
-    public EntityQuerySortedExpression2<E1, E2, RS> desc2(String... names) {
-        getRootSortBuilder().desc(tableAlias2, () -> names);
-
         return this;
     }
 
@@ -412,44 +388,6 @@ public abstract class AbstractMulitiEntitySqlQueryConditionsGroupExpression2<E1,
     //        }
     //        throw new SqldbHammerException("调试错误");
     //    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression2<E1, E2, RS> asc2(SerializableFunction<E2, R> name) {
-        return asc2(getFieldName(name, classMapping2));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression2<E1, E2, RS> asc2(
-        @SuppressWarnings("unchecked") SerializableFunction<E2, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return asc2(nameArray);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public <R> EntityQuerySortedExpression2<E1, E2, RS> desc2(SerializableFunction<E2, R> name) {
-        return desc2(getFieldName(name, classMapping2));
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public EntityQuerySortedExpression2<E1, E2, RS> desc2(
-        @SuppressWarnings("unchecked") SerializableFunction<E2, ?>... names) {
-        String[] nameArray = Arrays.stream(names).map(LambdaUtils::getLambdaPropertyName)
-            .toArray(value -> new String[value]);
-        return desc2(nameArray);
-    }
 
     // ****************************************************************************************************************
 

@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.ne;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,17 +12,17 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityNotEqualsExpression6.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
  * @param <E4> the generic type
  * @param <E5> the generic type
  * @param <E6> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityNotEqualsExpression6<E, E2, E3, E4, E5, E6, C extends ConditionExpression,
-        L extends LogicExpression<C, L>> extends EntityNotEqualsExpressionBase6<E, E2, E3, E4, E5, E6, C, L> {
+    L extends LogicExpression<C, L>> extends EntityNotEqualsExpression<E, C, L> {
 
     /**
      * equals. 等于.
@@ -32,8 +31,8 @@ public interface EntityNotEqualsExpression6<E, E2, E3, E4, E5, E6, C extends Con
      * @return the LogicExpression
      */
     L ne(Consumer<Tuple6<NotEqualsEntityExpression<E>, NotEqualsEntityExpression<E2>, NotEqualsEntityExpression<E3>,
-            NotEqualsEntityExpression<E4>, NotEqualsEntityExpression<E5>,
-            NotEqualsEntityExpression<E6>>> notEqualsEntityExpressions);
+        NotEqualsEntityExpression<E4>, NotEqualsEntityExpression<E5>,
+        NotEqualsEntityExpression<E6>>> notEqualsEntityExpressions);
 
     /**
      * equals. 等于.
@@ -42,8 +41,8 @@ public interface EntityNotEqualsExpression6<E, E2, E3, E4, E5, E6, C extends Con
      * @return the LogicExpression
      */
     L ne(SiConsumer<NotEqualsEntityExpression<E>, NotEqualsEntityExpression<E2>, NotEqualsEntityExpression<E3>,
-            NotEqualsEntityExpression<E4>, NotEqualsEntityExpression<E5>,
-            NotEqualsEntityExpression<E6>> notEqualsEntityExpressions);
+        NotEqualsEntityExpression<E4>, NotEqualsEntityExpression<E5>,
+        NotEqualsEntityExpression<E6>> notEqualsEntityExpressions);
 
     //    /**
     //     * equals. 等于.

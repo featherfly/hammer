@@ -16,8 +16,7 @@ import cn.featherfly.common.operator.SortOperator;
  * @param <S> the EntitySortExpression type
  */
 public interface EntitySortExpression6<E, E2, E3, E4, E5, E6,
-    S extends EntitySortedExpression6<E, E2, E3, E4, E5, E6, S>>
-    extends EntitySortExpressionBase6<E, E2, E3, E4, E5, E6, S> {
+    S extends EntitySortedExpression6<E, E2, E3, E4, E5, E6, S>> extends EntitySortExpression<E, S> {
 
     /**
      * order.

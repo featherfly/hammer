@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.repository.condition.nco;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple6;
-
 import cn.featherfly.common.function.SiConsumer;
+import cn.featherfly.common.tuple.Tuple6;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -17,7 +16,7 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * @param <L> the generic type
  */
 public interface RepositoryNotContainsExpression6<C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends RepositoryNotContainsExpressionBase6<C, L> {
+    extends RepositoryNotContainsExpression<C, L> {
 
     /**
      * contains value.
@@ -25,9 +24,9 @@ public interface RepositoryNotContainsExpression6<C extends ConditionExpression,
      * @param containsRepositoryExpressions the contains repository expressions
      * @return the LogicExpression
      */
-    L nco(Consumer<Tuple6<NotContainsRepositoryExpression, NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression>> containsRepositoryExpressions);
+    L nco(Consumer<Tuple6<NotContainsRepositoryExpression, NotContainsRepositoryExpression,
+        NotContainsRepositoryExpression, NotContainsRepositoryExpression, NotContainsRepositoryExpression,
+        NotContainsRepositoryExpression>> containsRepositoryExpressions);
 
     /**
      * contains value.
@@ -36,6 +35,6 @@ public interface RepositoryNotContainsExpression6<C extends ConditionExpression,
      * @return the LogicExpression
      */
     L nco(SiConsumer<NotContainsRepositoryExpression, NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression, NotContainsRepositoryExpression,
-            NotContainsRepositoryExpression> containsRepositoryExpressions);
+        NotContainsRepositoryExpression, NotContainsRepositoryExpression,
+        NotContainsRepositoryExpression> containsRepositoryExpressions);
 }

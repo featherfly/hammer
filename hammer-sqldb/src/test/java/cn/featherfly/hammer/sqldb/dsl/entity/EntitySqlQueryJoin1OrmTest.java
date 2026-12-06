@@ -284,7 +284,7 @@ public class EntitySqlQueryJoin1OrmTest extends AbstractEntitySqlQueryJoinTest {
         total = query.find(User1.class) //
             .join((SerializableFunction2<Order, User1>) Order::getUser1) //
             .where() //
-            .inn2(Order::getUser1) //
+            .inn((e1, e2) -> e2.accept(Order::getUser1)) //
             .count();
 
         users = query.find(User1.class) //

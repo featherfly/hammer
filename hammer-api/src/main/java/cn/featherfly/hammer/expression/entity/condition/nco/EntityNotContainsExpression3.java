@@ -3,9 +3,8 @@ package cn.featherfly.hammer.expression.entity.condition.nco;
 
 import java.util.function.Consumer;
 
-import cn.featherfly.common.tuple.Tuple3;
-
 import cn.featherfly.common.function.ThConsumer;
+import cn.featherfly.common.tuple.Tuple3;
 import cn.featherfly.hammer.expression.condition.ConditionExpression;
 import cn.featherfly.hammer.expression.condition.LogicExpression;
 
@@ -13,14 +12,14 @@ import cn.featherfly.hammer.expression.condition.LogicExpression;
  * The Interface EntityNotContainsExpression3.
  *
  * @author zhongj
- * @param <E>  the element type
+ * @param <E> the element type
  * @param <E2> the generic type
  * @param <E3> the generic type
- * @param <C>  the generic type
- * @param <L>  the generic type
+ * @param <C> the generic type
+ * @param <L> the generic type
  */
 public interface EntityNotContainsExpression3<E, E2, E3, C extends ConditionExpression, L extends LogicExpression<C, L>>
-        extends EntityNotContainsExpressionBase3<E, E2, E3, C, L> {
+    extends EntityNotContainsExpression<E, C, L> {
 
     /**
      * not contains value. 不包含value.
@@ -29,7 +28,7 @@ public interface EntityNotContainsExpression3<E, E2, E3, C extends ConditionExpr
      * @return the LogicExpression
      */
     L nco(Consumer<Tuple3<NotContainsEntityExpression<E>, NotContainsEntityExpression<E2>,
-            NotContainsEntityExpression<E3>>> notContainsEntityExpressions);
+        NotContainsEntityExpression<E3>>> notContainsEntityExpressions);
 
     /**
      * not contains value. 不包含value.
@@ -38,5 +37,5 @@ public interface EntityNotContainsExpression3<E, E2, E3, C extends ConditionExpr
      * @return the LogicExpression
      */
     L nco(ThConsumer<NotContainsEntityExpression<E>, NotContainsEntityExpression<E2>,
-            NotContainsEntityExpression<E3>> notContainsEntityExpressions);
+        NotContainsEntityExpression<E3>> notContainsEntityExpressions);
 }
