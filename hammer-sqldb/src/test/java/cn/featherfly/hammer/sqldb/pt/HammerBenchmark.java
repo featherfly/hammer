@@ -23,6 +23,7 @@ import org.testng.annotations.Test;
 
 import cn.featherfly.common.bean.AsmPropertyAccessorFactory;
 import cn.featherfly.common.bean.PropertyAccessorFactory;
+import cn.featherfly.common.db.mapping.JavaxProcessor;
 import cn.featherfly.common.db.mapping.JdbcMappingFactory;
 import cn.featherfly.common.db.mapping.JdbcMappingFactoryImpl;
 import cn.featherfly.common.db.mapping.SqlTypeMappingManager;
@@ -85,7 +86,7 @@ public class HammerBenchmark extends AbstractBenchmark {
         entityPreparer.prepare();
 
         JdbcMappingFactory mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager,
-            new IdGeneratorManager(), propertyAccessorFactory);
+            new JavaxProcessor(dialect, sqlTypeMappingManager, new IdGeneratorManager()), propertyAccessorFactory);
 
         DatabaseMetadata metadata = DatabaseMetadataManager.getDefaultManager().create(dataSource);
         jdbc = new JdbcSpringImpl(dataSource, dialect, metadata, sqlTypeMappingManager, propertyAccessorFactory,

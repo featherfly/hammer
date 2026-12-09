@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 import cn.featherfly.common.db.dialect.Dialect;
 import cn.featherfly.common.db.dialect.Dialects;
+import cn.featherfly.common.db.mapping.JavaxProcessor;
 import cn.featherfly.common.db.mapping.JdbcMappingFactory;
 import cn.featherfly.common.db.mapping.JdbcMappingFactoryImpl;
 import cn.featherfly.common.db.mapping.SqlTypeMappingManager;
@@ -48,8 +49,8 @@ public class Appconfig extends JdbcTestBase {
 
     @Bean
     public HammerConfig hammerConfig() {
-        return new HammerConfigImpl(devMode).setValidatorConfig(new ValidatorConfigImpl(
-            new JavaxValidator(Validation.byProvider(HibernateValidator.class).configure()
+        return new HammerConfigImpl(devMode).setValidatorConfig(
+            new ValidatorConfigImpl(new JavaxValidator(Validation.byProvider(HibernateValidator.class).configure()
                 .failFast(false).buildValidatorFactory().getValidator(), HammerValidateException::new)));
     }
 
@@ -93,7 +94,7 @@ public class Appconfig extends JdbcTestBase {
             new EntityBeanRowMapperFactory(mappingFactory));
 
         JdbcMappingFactory mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, manager,
-            new IdGeneratorManager(), propertyAccessorFactory);
+            new JavaxProcessor(dialect, sqlTypeMappingManager, new IdGeneratorManager()), propertyAccessorFactory);
 
         Set<String> basePackages = new HashSet<>();
         basePackages.add("cn.featherfly.hammer.sqldb.tpl.mapper");

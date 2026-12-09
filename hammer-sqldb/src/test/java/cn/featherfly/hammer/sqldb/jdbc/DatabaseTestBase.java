@@ -16,6 +16,7 @@ import cn.featherfly.common.db.SqlFile;
 import cn.featherfly.common.db.dialect.Dialect;
 import cn.featherfly.common.db.dialect.Dialects;
 import cn.featherfly.common.db.dialect.PostgreSQLDialect;
+import cn.featherfly.common.db.mapping.JavaxProcessor;
 import cn.featherfly.common.db.mapping.JdbcMappingFactory;
 import cn.featherfly.common.db.mapping.JdbcMappingFactoryImpl;
 import cn.featherfly.common.db.mapping.SqlTypeMappingManager;
@@ -101,8 +102,8 @@ public class DatabaseTestBase extends TestBase {
         jdbc = new JdbcSpringImpl(dataSource, dialect, metadata, sqlTypeMappingManager, propertyAccessorFactory,
             new EntityBeanRowMapperFactory(mappingFactory));
 
-        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager, idGeneratorManager,
-            propertyAccessorFactory);
+        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager,
+            new JavaxProcessor(dialect, sqlTypeMappingManager, idGeneratorManager), propertyAccessorFactory);
 
         // factory.getClassNameConversions().add(new ClassNameJpaConversion());
         // factory.getClassNameConversions().add(new
@@ -140,8 +141,8 @@ public class DatabaseTestBase extends TestBase {
         jdbc = new JdbcSpringImpl(dataSource, dialect, metadata, sqlTypeMappingManager, propertyAccessorFactory,
             new EntityBeanRowMapperFactory(mappingFactory));
 
-        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager, idGeneratorManager,
-            propertyAccessorFactory);
+        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager,
+            new JavaxProcessor(dialect, sqlTypeMappingManager, idGeneratorManager), propertyAccessorFactory);
 
         return Tuples.of(dataSource, dialect, metadata, jdbc, mappingFactory);
     }
@@ -168,8 +169,8 @@ public class DatabaseTestBase extends TestBase {
         jdbc = new JdbcSpringImpl(dataSource, dialect, metadata, sqlTypeMappingManager, propertyAccessorFactory,
             new EntityBeanRowMapperFactory(mappingFactory));
 
-        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager, idGeneratorManager,
-            propertyAccessorFactory);
+        mappingFactory = new JdbcMappingFactoryImpl(metadata, dialect, sqlTypeMappingManager,
+            new JavaxProcessor(dialect, sqlTypeMappingManager, idGeneratorManager), propertyAccessorFactory);
 
         return Tuples.of(dataSource, dialect, metadata, jdbc, mappingFactory);
     }
